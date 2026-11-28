@@ -26,6 +26,8 @@ Select-String -Path src -Pattern "TODO\(Amanda\)" -Recurse   # PowerShell
 | 7b | **Ilmoittautumislomake**: yksi pysyvä lomake, Tunti-kysymys lyhyenä vastauksena. Microsoft vai Google Forms? | Ilmoittaudu-painikkeet | `lib/site.ts` → `signupForm`, `signupFormPrefill` | ⬜ |
 | 8 | **Kumppanilogot ja käyttölupa:** ePassi, Tahko, Nilsiän Yrittäjät | Footer | `lib/site.ts` → `partners` | ⬜ |
 | 9 | **Palveluiden tiedot:** liikuntatuntien jako kevyempiin ja tehokkaampiin (ehdotus: kevyemmät = vesijumppa, keppijumppa, tanssilliset; tehokkaammat = HIIT, circuit, tehotreeni, RVP), kestot ja paikkakunnat, "Sopii:"-tekstit, valmennuksen "Näin aloitetaan" -vaiheet ja jokaisen sivun johdanto omin sanoin | /liikunta/, /hyvinvointi/, /valmennus/ ja etusivun kortit | `lib/services.ts`, `pages/palvelusivu.tsx` | ⬜ |
+| 9b | **Hyvinvointiluennot:** aiheet, kesto ja hinta tai "Pyydä tarjous" | /valmennus/, Hinnasto | `lib/services.ts`, `lib/pricing.ts` | ⬜ |
+| 9c | **Puistojumppakuva satamasta** (kesä, sekuntikello näkyvissä): Amanda etsii ja lähettää. Muut 28.11. kuvat on otettu käyttöön | Hero tai galleria | `public/kuvat/`, `lib/photos.ts` | ⬜ |
 | 10 | **Käyttöehtojen tiedot:** arvonlisävero, maksutavat, peruutusaika ja -maksu (yksilöpalvelut ja ryhmätuntien ilmoittautumiset) | Käyttöehdot | `pages/kayttoehdot.tsx` | ⬜ |
 | 11 | **Säilytysajat:** ilmoittautumisten poisto (esim. kauden päätyttyä), InBody-tulokset: säilytetäänkö ja missä muodossa | Tietosuojaseloste | `pages/tietosuoja.tsx` | ⬜ |
 | 12 | **Taustavideo heroon** (vapaaehtoinen): 10–20 s vaakavideo tunnilta tai Tahkon maisemasta, ei ääntä, ei tunnistettavia asiakkaita ilman lupaa | Etusivun yläosa (hero) | `lib/site.ts` → `heroVideo` | ⬜ |

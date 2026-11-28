@@ -10,13 +10,16 @@ import { photos } from "./photos";
 import type { InstagramPost } from "./instagram";
 
 const items = [
-  { photo: photos.ulkotreeni, caption: "Ulkotreeni: matto, kello ja vesipullo." },
-  { photo: photos.aanimaljat, caption: "Äänimaljarentoutus: sinä lepäät, minä soitan." },
-  { photo: photos.vesijumppa, caption: "Vesijumppa: nivelille ystävällistä liikettä." },
-  { photo: photos.joogasali, caption: "Yin jooga ja syvävenyttely rauhallisessa salissa." },
-  { photo: photos.kahvakuulat, caption: "Personal training: ohjelma juuri sinulle." },
   { photo: photos.aanimaljatJarvi, caption: "Rentoutus järven rannalla." },
+  { photo: photos.uimahalli, caption: "Vesijumppa: nivelille ystävällistä liikettä." },
+  { photo: photos.saliJoogamatot, caption: "Matot valmiina: tunti alkaa pian." },
   { photo: photos.sekuntikello, caption: "Kenttätreeni järven rannalla." },
+  { photo: photos.aanimaljatPeilisali, caption: "Äänimaljarentoutus: sinä lepäät, minä soitan." },
+  { photo: photos.uimahalliKelluke, caption: "Altaassa on hauskaa." },
+  { photo: photos.kahvakuulat, caption: "Personal training: ohjelma juuri sinulle." },
+  { photo: photos.kynttilatSali, caption: "Rauhoittumishetki kynttilänvalossa." },
+  { photo: photos.joogablokit, caption: "Yin jooga ja syvävenyttely: blokit tukevat asentoja." },
+  { photo: photos.aanimaljatMaisemaseina, caption: "Äänimaljat ja tunturimaisema." },
 ];
 
 export const galleryPosts: InstagramPost[] = items.map((item, i) => ({

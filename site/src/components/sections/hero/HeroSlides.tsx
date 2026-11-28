@@ -3,7 +3,7 @@
 //
 // Suorituskyky: vain ensimmäinen kuva on sivun HTML:ssä ja ladataan heti (LCP-kuva).
 // Muut kuvat lisätään vasta, kun sivu on latautunut, joten ne eivät kilpaile
-// ensimmäisen kuvan ja fonttien kanssa kaistasta. Niiden vuoro tulee vasta 6 ja 12 sekunnin kohdalla.
+// ensimmäisen kuvan ja fonttien kanssa kaistasta. Niiden vuoro tulee 6 sekunnin välein.
 // Vähennetty liike: näytetään vain ensimmäinen kuva, joten muita ei ladata lainkaan.
 
 import { useEffect, useRef, useState } from "react";
@@ -11,8 +11,8 @@ import type { Photo } from "@/lib/photos";
 
 type Slide = { photo: Photo; position: string }; // position: Tailwindin object-position-luokka
 
-// Kuvien vuorot sekunteina ensimmäisen kuvan aikajanalla (vastaa index.css:n viiveitä -1s, 5s, 11s)
-const OFFSETS = [6, 12];
+// Kuvien vuorot sekunteina ensimmäisen kuvan aikajanalla (vastaa index.css:n viiveitä -1s, 5s, 11s, 17s, 23s)
+const OFFSETS = [6, 12, 18, 24];
 
 export default function HeroSlides({ slides }: { slides: Slide[] }) {
   const firstRef = useRef<HTMLImageElement>(null);

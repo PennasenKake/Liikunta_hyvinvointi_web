@@ -17,6 +17,7 @@ export const prices: PriceItem[] = [
   { name: "Ääni- tai kristallimaljarentoutus", detail: "[kesto] min", price: "[HINTA] €" },
   { name: "Yin jooga / Syvävenyttely", detail: "Kerta", price: "[HINTA] €" },
   { name: "InBody-mittaus", detail: "Sisältää tulosten läpikäynnin", price: "[HINTA] €" },
+  { name: "Hyvinvointiluento", detail: "Työpaikoille, yhdistyksille ja tapahtumiin", price: "Pyydä tarjous" },
 ];
 
 // Hinta numerona hakukoneiden rakennetietoa varten (lib/seo.ts): "25 €" → 25, "alk. 25,50 €" → 25.5.

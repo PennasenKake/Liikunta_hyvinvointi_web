@@ -13,16 +13,17 @@
 // Kuvakkeen nimi. Piirrokset ovat tiedostossa components/ui/ServiceIcon.tsx.
 export type ServiceIconName =
   | "water" | "stick" | "bolt" | "circuit" | "dumbbell" | "core" | "music" | "person"
-  | "bowl" | "crystal" | "lotus" | "stretch" | "chart";
+  | "bowl" | "crystal" | "lotus" | "stretch" | "chart" | "lecture";
 
 export type Service = {
   title: string;
   description: string;
   icon: ServiceIconName;
   suitsFor: string;       // "Sopii:"-rivi, kenelle tunti on tarkoitettu (ei vielä näkyvissä)
-  // Ryhmätunnit näkyvät kalenterissa ("Katso tunnit"),
-  // yksilöpalveluista sovitaan aika suoraan ("Varaa aika").
-  booking: "ryhma" | "yksilo";
+  // Ryhmätunnit näkyvät kalenterissa ("Katso tulevat tunnit"),
+  // yksilöpalveluista sovitaan aika suoraan ("Varaa aika"),
+  // tilauksesta tehtävistä (luennot) pyydetään tarjous ("Pyydä tarjous").
+  booking: "ryhma" | "yksilo" | "tarjous";
   level?: ServiceLevel;   // Vain Liikunta: kevyempi vai tehokkaampi tunti
 };
 
@@ -153,11 +154,11 @@ export const serviceCategories: ServiceCategory[] = [
     id: "valmennus",
     label: "Valmennus",
     path: "/valmennus/",
-    heading: "Personal training ja InBody-mittaus",
-    card: "Personal training ja InBody-mittaus sinun tavoitteisiisi.",
+    heading: "Personal training, InBody-mittaus ja luennot",
+    card: "Personal training ja InBody-mittaus sinun tavoitteisiisi sekä hyvinvointiluennot ryhmille.",
     cardLink: "Tutustu valmennukseen",
     intro:
-      "Valmennuksessa keskitytään sinuun: tavoitteisiisi, lähtötasoosi ja arkeesi. InBody-mittaus näyttää, mistä lähdetään ja miten kehitys etenee.",
+      "Valmennuksessa keskitytään sinuun: tavoitteisiisi, lähtötasoosi ja arkeesi. InBody-mittaus näyttää, mistä lähdetään ja miten kehitys etenee. Työpaikoille ja ryhmille pidän myös hyvinvointiluentoja.",
     services: [
       {
         title: "Personal training",
@@ -170,6 +171,13 @@ export const serviceCategories: ServiceCategory[] = [
         description: "Kehonkoostumusmittaus näyttää lihas- ja rasvamassan sekä nestetasapainon. Hyvä lähtöpiste ja tapa seurata kehitystä.",
         icon: "chart", booking: "yksilo",
         suitsFor: "Lähtötason selvittämiseen ja kehityksen seurantaan",
+      },
+      {
+        // TODO(Amanda): luentojen aiheet ja kesto omin sanoin
+        title: "Hyvinvointiluennot",
+        description: "Luento työpaikalle, yhdistykselle tai tapahtumaan: liikunnan ja palautumisen merkitys arjessa, jaksaminen ja kehonhuolto. Sisältö ja kesto sovitaan ryhmän toiveiden mukaan.",
+        icon: "lecture", booking: "tarjous",
+        suitsFor: "Työyhteisöille, yhdistyksille ja tapahtumiin",
       },
     ],
   },

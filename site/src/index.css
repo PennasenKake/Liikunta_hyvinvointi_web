@@ -134,8 +134,8 @@ html {
 }
 
 /* ---------- Hero: vaihtuvat taustakuvat (hero/HeroSlides.tsx) ----------
-   Kolme kuvaa vaihtuu ristiinhäivytyksellä, ja jokainen zoomautuu hitaasti (Ken Burns).
-   Kierros 18 s, kuvat 6 s välein. Vähennetty liike: vain ensimmäinen kuva, ei liikettä.
+   Viisi kuvaa vaihtuu ristiinhäivytyksellä, ja jokainen zoomautuu hitaasti (Ken Burns).
+   Kierros 30 s, kuvat 6 s välein (Hero.tsx, HeroSlides.tsx: OFFSETS). Vähennetty liike: vain ensimmäinen kuva, ei liikettä.
    .hero-paused pysäyttää animaation (WCAG 2.2.2: liikkuvan sisällön voi pysäyttää). */
 .hero-kb {
   position: absolute;
@@ -144,19 +144,21 @@ html {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  animation: hero-kb 18s linear infinite;
+  animation: hero-kb 30s linear infinite;
 }
 .hero-kb:nth-child(1) { animation-delay: -1s; }
 .hero-kb:nth-child(2) { animation-delay: 5s; }
 .hero-kb:nth-child(3) { animation-delay: 11s; }
+.hero-kb:nth-child(4) { animation-delay: 17s; }
+.hero-kb:nth-child(5) { animation-delay: 23s; }
 .hero-paused .hero-kb { animation-play-state: paused; }
 
 @keyframes hero-kb {
   0% { opacity: 0; transform: scale(1.03); }
-  6% { opacity: 1; }
-  33% { opacity: 1; }
-  39% { opacity: 0; transform: scale(1.12); }
-  100% { opacity: 0; transform: scale(1.12); }
+  3.6% { opacity: 1; }
+  20% { opacity: 1; }
+  23.6% { opacity: 0; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

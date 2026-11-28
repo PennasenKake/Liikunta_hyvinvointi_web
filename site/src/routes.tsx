@@ -50,9 +50,9 @@ export const routes: Route[] = [
   },
   {
     path: "/valmennus/",
-    title: "Personal training ja InBody-mittaus",
+    title: "Personal training, InBody ja hyvinvointiluennot",
     description:
-      "Personal training omaan tavoitteeseen ja InBody-kehonkoostumusmittaus Pohjois-Savossa. Varaa tutustumisaika Tahkon Amandalta.",
+      "Personal training omaan tavoitteeseen, InBody-kehonkoostumusmittaus ja hyvinvointiluennot työpaikoille ja ryhmille Pohjois-Savossa.",
     Page: ValmennusPage,
   },
   {

@@ -23,6 +23,12 @@ export const bookingHref = mailtoHref(
   "Hei Amanda,\n\nhaluaisin varata ajan.\n\nPalvelu (Personal training / InBody-mittaus / rentoutus):\nToivottu ajankohta:\nPaikkakunta:\n\nNimi:\nPuhelin:\n",
 );
 
+// Hyvinvointiluento (Valmennus-sivu): pohja kysyy kerralla aiheen, ryhmän ja ajankohdan
+export const lectureHref = mailtoHref(
+  "Hyvinvointiluento",
+  "Hei Amanda,\n\nkiinnostaisi hyvinvointiluento.\n\nAihe tai toive:\nOrganisaatio tai ryhmä:\nOsallistujia noin:\nToivottu ajankohta ja paikka:\n\nNimi:\nPuhelin:\n",
+);
+
 // Tarjouspyyntö (hinnasto): yritykset, ryhmät ja yksityistunnit
 export const quoteHref = mailtoHref(
   "Tarjouspyyntö",
