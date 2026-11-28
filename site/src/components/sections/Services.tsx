@@ -10,27 +10,28 @@ import Link from "@/components/ui/Link";
 import { photos, type Photo } from "@/lib/photos";
 import { serviceCategories, type ServiceCategory } from "@/lib/services";
 
-// Osan ilme: sama värikoodi ja kuva etusivun kortissa, palvelusivulla ja "Tutustu myös" -korteissa.
+// Osan ilme: sama värikoodi etusivun kortissa, palvelusivulla ja "Tutustu myös" -korteissa.
+// photo = palvelusivun yläosan kuva, card = korttien kuva (vaakarajaus, vähintään 1200 px tarkka).
 // hero/line = palvelusivun yläosan tausta ja sitä vastaava vuoristosiluetin väri (TahkoLine).
-// TODO(Amanda): kuvat vaihdetaan Amandan valitsemiin (lib/photos.ts).
+// Kuvat Amandan toiveen mukaan eri paikoista: uimahalli, järvi ja InBody (28.11.2026).
 export const categoryStyles: Record<
   ServiceCategory["id"],
-  { box: string; hero: string; line: "lilac-soft" | "sky" | "sand"; icon: string; chip: string; link: string; photo: Photo }
+  { box: string; hero: string; line: "lilac-soft" | "sky" | "sand"; icon: string; chip: string; link: string; photo: Photo; card: Photo }
 > = {
   liikunta: {
     box: "bg-lilac-soft", hero: "bg-lilac-soft", line: "lilac-soft",
     icon: "bg-lilac text-accent", chip: "bg-lilac text-accent", link: "text-accent",
-    photo: photos.ulkotreeni,
+    photo: photos.vesijumppaPainot, card: photos.allasPainot,
   },
   hyvinvointi: {
     box: "bg-sky-soft", hero: "bg-sky", line: "sky",
     icon: "bg-sky text-sky-ink", chip: "bg-sky text-sky-ink", link: "text-sky-ink",
-    photo: photos.aanimaljat,
+    photo: photos.aanimaljatJarvi, card: photos.aanimaljatMatto,
   },
   valmennus: {
     box: "bg-sand", hero: "bg-sand", line: "sand",
     icon: "bg-sand text-accent", chip: "bg-sand text-accent", link: "text-accent",
-    photo: photos.sekuntikello,
+    photo: photos.inbodyRaportti, card: photos.sekuntikello,
   },
 };
 
@@ -63,12 +64,12 @@ export default function Services() {
                   {/* Kuva: zoomaa hieman hoverissa (ei vähennetyn liikkeen tilassa) */}
                   <span className="relative block shrink-0 overflow-hidden bg-white/50 sm:w-2/5 lg:w-full">
                     <Image
-                      src={style.photo.src}
-                      srcSet={style.photo.srcSet}
+                      src={style.card.src}
+                      srcSet={style.card.srcSet}
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 40vw, 100vw"
                       alt=""
-                      width={style.photo.width}
-                      height={style.photo.height}
+                      width={style.card.width}
+                      height={style.card.height}
                       className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none sm:absolute sm:inset-0 sm:aspect-auto sm:h-full lg:static lg:aspect-[16/10] lg:h-auto"
                     />
                   </span>

@@ -75,9 +75,12 @@ export default function Hero() {
         ) : (
           <HeroSlides
             slides={[
+              // Viisi eri paikkaa: sali, uimahalli, ulkona, rentoutus ja allas (tarkkuus vähintään 1200 px)
               { photo: photos.joogasali, position: "object-[50%_62%]" },
+              { photo: photos.vesijumppaPainot, position: "object-[50%_60%]" },
               { photo: photos.ulkotreeni, position: "object-[50%_60%]" },
-              { photo: photos.aanimaljat, position: "object-[50%_55%]" },
+              { photo: photos.aanimaljatMatto, position: "object-[50%_65%]" },
+              { photo: photos.allasPainot, position: "object-[50%_50%]" },
             ]}
           />
         )}

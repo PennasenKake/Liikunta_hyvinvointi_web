@@ -61,6 +61,13 @@ const paths: Record<ServiceIconName, React.ReactNode> = {
       <path d="M4 20h7l2-6 5 6M13 14l-1-5-6 2M12 9l6 1" />
     </>
   ),
+  // Hyvinvointiluennot: esitystaulu jalustalla
+  lecture: (
+    <>
+      <rect x="3.5" y="4" width="17" height="11" rx="2" />
+      <path d="M12 15v3M8 21l4-3 4 3M7.5 8.5h6M7.5 11.5h9" />
+    </>
+  ),
   // InBody-mittaus: raportti
   chart: (
     <>

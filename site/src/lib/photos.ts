@@ -53,6 +53,17 @@ export const photos = {
   aanimaljat: photo("aanimaljat.jpg", "Kolme äänimaljaa lampaantaljalla lootuskynttilöiden ja valojen keskellä", 1200, 1600),
   kahvakuulat: photo("kahvakuulat.jpg", "Kahvakuulat telineessä kuntosalilla", 291, 439),
   aanimaljatJarvi: photo("aanimaljat-jarvi.jpg", "Äänimalja kädessä terassilla järvimaiseman edessä", 480, 600),
+  // Amandan kuvat 28.11.2026 (pienennetty, EXIF-tiedot kuten sijainti poistettu)
+  allasPainot: photo("allas-painot.jpg", "Sinikeltaisia vesijumppapainoja korissa altaan reunalla", 1600, 1200),
+  vesijumppaPainot: photo("vesijumppa-painot.jpg", "Vesijumppapainot rivissä uimahallin altaan reunalla", 1200, 1600),
+  uimahalli: photo("uimahalli.jpg", "Uimahallin kirkkaansininen allas ennen vesijumppaa", 480, 640),
+  uimahalliKelluke: photo("uimahalli-kelluke.jpg", "Violetti kukkakelluke kädessä altaan reunalla", 480, 640),
+  inbodyRaportti: photo("inbody-raportti.jpg", "InBody-mittalaite ja tulostin, josta tulee mittausraportti", 480, 640),
+  saliJoogamatot: photo("sali-joogamatot.jpg", "Oranssit joogamatot salissa, seinällä talvinen tunturimaisema", 480, 640),
+  aanimaljatMatto: photo("aanimaljat-matto.jpg", "Äänimaljoja ja lootuskynttilöitä taljalla peilisalin lattialla", 1200, 1600),
+  aanimaljatPeilisali: photo("aanimaljat-peilisali.jpg", "Äänimaljat taljalla valoisassa salissa, taustalla peilit ja kynttilät", 480, 640),
+  aanimaljatMaisemaseina: photo("aanimaljat-maisemaseina.jpg", "Äänimaljat ja kynttilät taljalla, taustalla tunturimaisema seinällä", 480, 640),
+  kynttilatSali: photo("kynttilat-sali.jpg", "Kynttilät ja kuusenoksat rauhoittumishetkeä varten salissa", 1200, 1600),
 } satisfies Record<string, Photo>; // satisfies: tarkistaa tyypin, mutta säilyttää avainten nimet automaattitäydennystä varten
 
 // Kuvapankin paikkamerkit (stock-merkityt). Tuotantobuild tarkistaa, että lista on tyhjä.

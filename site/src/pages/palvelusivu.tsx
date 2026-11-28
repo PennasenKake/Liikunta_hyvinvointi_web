@@ -23,7 +23,7 @@ import ServiceIcon from "@/components/ui/ServiceIcon";
 import TahkoLine from "@/components/ui/TahkoLine";
 import { categoryStyles } from "@/components/sections/Services";
 import { filterUpcoming, formatShort, getUpcomingEvents, type CalendarEvent } from "@/lib/calendar";
-import { bookingHref, contactHref, quoteHref } from "@/lib/contact";
+import { bookingHref, contactHref, lectureHref, quoteHref } from "@/lib/contact";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 import { site } from "@/lib/site";
 import {
@@ -36,6 +36,7 @@ import {
 } from "@/lib/services";
 
 // Valmennuksen aloitus kolmessa vaiheessa
+// Koskee personal trainingia ja InBodya; luennoista pyydetään tarjous kortin linkistä.
 const steps = [
   { title: "Yhteydenotto", text: "Lähetä viesti, niin sovitaan tutustumisaika." },
   { title: "Lähtötaso", text: "Keskustellaan tavoitteista, ja halutessasi tehdään InBody-mittaus." },
@@ -85,10 +86,14 @@ function ServiceCard({ s, iconTone, next }: { s: Service; iconTone: string; next
         {s.suitsFor.charAt(0).toLowerCase() + s.suitsFor.slice(1)}
       </p>
 
-      {/* Alarivi: ryhmätunnilla seuraava tunti kalenterista, yksilöpalvelulla ajanvaraus */}
+      {/* Alarivi: ryhmätunnilla seuraava tunti kalenterista, yksilöpalvelulla ajanvaraus, luennolla tarjouspyyntö */}
       <div className="mt-auto pt-5">
         <div className="border-t border-line pt-4 text-[15px]">
-          {s.booking === "yksilo" ? (
+          {s.booking === "tarjous" ? (
+            <a href={lectureHref} className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">
+              Pyydä tarjous <span aria-hidden="true" className="ml-1">→</span>
+            </a>
+          ) : s.booking === "yksilo" ? (
             <a href={bookingHref} className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">
               Varaa aika <span aria-hidden="true" className="ml-1">→</span>
             </a>
@@ -172,7 +177,7 @@ function CategoryPage({ cat }: { cat: ServiceCategory }) {
             <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-muted">
               <li className="flex items-center gap-2">
                 <Check />
-                {isCoaching ? "Yksilöllinen ohjelma" : `${groupCount} tuntityyppiä`}
+                {isCoaching ? "Yksilöllinen ohjelma ja luennot ryhmille" : `${groupCount} tuntityyppiä`}
               </li>
               <li className="flex items-center gap-2">
                 <Check />
@@ -306,12 +311,12 @@ function CategoryPage({ cat }: { cat: ServiceCategory }) {
                       className={`group flex h-full items-center gap-5 overflow-hidden rounded-3xl p-4 pr-6 transition hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-16px_rgba(34,29,74,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none ${os.box}`}
                     >
                       <Image
-                        src={os.photo.src}
-                        srcSet={os.photo.srcSet}
+                        src={os.card.src}
+                        srcSet={os.card.srcSet}
                         sizes="128px"
                         alt=""
-                        width={os.photo.width}
-                        height={os.photo.height}
+                        width={os.card.width}
+                        height={os.card.height}
                         className="size-28 shrink-0 rounded-2xl object-cover sm:size-32"
                       />
                       <span className="flex min-w-0 flex-col gap-1.5">
