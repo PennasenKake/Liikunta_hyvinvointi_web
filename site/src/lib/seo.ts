@@ -77,7 +77,7 @@ export function localBusinessJsonLd() {
         url: `${SITE_URL}${cat.path}`,
         itemListElement: cat.services.map((s) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: s.title, description: s.description },
+          itemOffered: { "@type": "Service", name: s.title, description: s.description ?? s.variants?.map((v) => `${v.title}: ${v.text}`).join(" ") },
         })),
       })),
     },

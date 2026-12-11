@@ -2,7 +2,7 @@
 // Data on erillään komponentista (Pricing.tsx): kun hinta muuttuu, muutos tehdään vain tänne.
 //
 // TODO(Amanda): hakasulkeissa olevat kohdat ovat avoimia (Claude Docs: "korjattu tekstiehdotus"):
-// vesijumpan kesto ja Aistipolun kesto. Muiden ryhmätuntien kertahinnat puuttuvat vielä.
+// vesijumpan kesto. Muiden ryhmätuntien kertahinnat puuttuvat vielä.
 
 export type PriceItem = {
   name: string;     // Palvelun nimi
@@ -74,8 +74,9 @@ export const priceGroups: PriceGroup[] = [
     title: "Yrityksille ja ryhmille",
     items: [
       { name: "Kokouspäivän Reset", detail: "45 min · taukoliikunta ja rentoutus · lisähenkilöt 10 € / hlö", price: "160 €", unit: "/ 10 hlö" },
-      { name: "Tahkon Aistipolku", detail: "[kesto] · ulkona Tahkon maisemissa, säävaraus · lisähenkilöt 10 € / hlö", price: "210 €", unit: "/ 10 hlö" },
+      { name: "Tahkon Aistipolku", detail: "70–90 min · ulkona Tahkon maisemissa, säävaraus · lisähenkilöt 10 € / hlö", price: "210 €", unit: "/ 10 hlö" },
       { name: "Työhyvinvointistartti", detail: "1,5 h · luento, taukojumppa ja rentoutus", price: "320 €", from: true },
+      { name: "Skumppajooga", detail: "Polttarit, tyhy-päivät ja illanvietot", price: "Kysy tarjous" },
     ],
   },
   {

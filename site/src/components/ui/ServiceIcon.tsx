@@ -68,6 +68,28 @@ const paths: Record<ServiceIconName, React.ReactNode> = {
       <path d="M12 15v3M8 21l4-3 4 3M7.5 8.5h6M7.5 11.5h9" />
     </>
   ),
+  // Kuminauhajumppa: vastuskuminauha kädensijoineen
+  band: <path d="M6 4.5v4M18 4.5v4M6 8.5c0 6 2.7 9.5 6 9.5s6-3.5 6-9.5" />,
+  // Pilates: makuulla matolla, jalka ylhäällä
+  pilates: (
+    <>
+      <circle cx="5.5" cy="13" r="2" />
+      <path d="M8 14.5h7.5L19 8M3 18.5h18" />
+    </>
+  ),
+  // Kokouspäivän Reset: kahvikuppi (tauko)
+  pause: <path d="M5 9h11v4.5A5.5 5.5 0 0 1 10.5 19A5.5 5.5 0 0 1 5 13.5V9zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5c0 1.3 1 1.7 1 3M12.5 3.5c0 1.3 1 1.7 1 3" />,
+  // Tahkon Aistipolku: tunturi ja polku
+  trail: <path d="M2.5 19 9 7.5l3.5 6 2.5-3.5 6.5 9H2.5zM10 19l1.5-3" />,
+  // Työhyvinvointistartti: salkku
+  briefcase: (
+    <>
+      <rect x="3" y="7" width="18" height="12" rx="2" />
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" />
+    </>
+  ),
+  // Skumppajooga: kuohuviinilasi ja kuplat
+  glass: <path d="M9 3h6l-.6 6.5a2.4 2.4 0 0 1-4.8 0L9 3zM12 12v8M9 20.5h6M17 5.5h.01M18.5 8.5h.01" />,
   // InBody-mittaus: raportti
   chart: (
     <>

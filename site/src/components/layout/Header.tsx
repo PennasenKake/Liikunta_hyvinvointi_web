@@ -11,6 +11,7 @@ import Image from "@/components/ui/Image";
 import Link from "@/components/ui/Link";
 import { site } from "@/lib/site";
 import { levels, serviceCategories, serviceHrefFor } from "@/lib/services";
+import { groupPackages } from "@/lib/groups";
 import HeaderShell from "./HeaderShell";
 import NavDropdown from "./NavDropdown";
 import MobileMenu, { type MenuItem } from "./MobileMenu";
@@ -22,9 +23,16 @@ const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
 
 // Valikon rakenne: site.ts:n linkit, joista palvelusivut (Liikunta, Hyvinvointi, Valmennus)
-// saavat alavalikoksi palvelunsa (services.ts). Uusi palvelu ilmestyy alavalikkoon automaattisesti.
+// saavat alavalikoksi palvelunsa (services.ts) ja Ryhmille pakettinsa (groups.ts). Uusi palvelu ilmestyy alavalikkoon automaattisesti.
 // Liikunnan tunnit ryhmitellään tasoittain (Kevyemmät, Tehokkaammat).
 const menu: MenuItem[] = site.nav.map((item) => {
+  // Ryhmille: alavalikkona paketit (groups.ts) omine kuvakkeineen
+  if (item.href === "/ryhmille/") {
+    return {
+      ...item,
+      children: groupPackages.map((g) => ({ label: g.title, href: `/ryhmille/#${g.id}`, icon: g.icon })),
+    };
+  }
   const category = serviceCategories.find((c) => item.href === c.path);
   if (!category) return item;
   const order = Object.keys(levels);

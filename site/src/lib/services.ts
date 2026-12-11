@@ -6,20 +6,24 @@
 // niistä kortit. Liikunnan tunnit on jaettu tasoihin (level): kevyemmät ja tehokkaammat.
 // TODO(Amanda): tarkista tasojako ja tekstit (docs/sisalto.md).
 //
-// TODO(Amanda): "Sopii:"-tekstit ovat luonnoksia, jotka Amanda tarkistaa. Lista: docs/sisalto.md.
+// Tekstit: Amandan materiaali 11.12.2026 (vain kirjoitusvirheet korjattu). Vesijumpan, keppijumpan,
+// tehotreenin ja personal trainingin tekstit ovat aiemmat. "Sopii:"-rivi näkyy vain, jos se on annettu.
 // Kestoja, paikkakuntia ja tehotasoja ei tallenneta arvioina: ne lisätään vasta,
 // kun Amanda on vahvistanut ne (esim. Google-kalenterin tapahtumista).
 
 // Kuvakkeen nimi. Piirrokset ovat tiedostossa components/ui/ServiceIcon.tsx.
 export type ServiceIconName =
   | "water" | "stick" | "bolt" | "circuit" | "dumbbell" | "core" | "music" | "person"
-  | "bowl" | "crystal" | "lotus" | "stretch" | "chart" | "lecture";
+  | "bowl" | "crystal" | "lotus" | "stretch" | "chart" | "lecture"
+  | "band" | "pilates" | "pause" | "trail" | "briefcase" | "glass";
 
 export type Service = {
   title: string;
-  description: string;
+  description?: string;   // Kuvaus. Jos tunnilla on muunnelmia (variants), ne näytetään kuvauksen sijaan.
+  variants?: { title: string; text: string }[]; // Esim. Tanssilliset tunnit: vauhdikas ja koreografiatunti
   icon: ServiceIconName;
-  suitsFor: string;       // "Sopii:"-rivi, kenelle tunti on tarkoitettu (ei vielä näkyvissä)
+  suitsFor?: string;      // "Sopii:"-rivi, kenelle tunti on tarkoitettu (vain jos Amandan tekstissä on)
+  note?: string;          // Huomautus pienellä, esim. kenelle rentoutusta ei suositella
   // Ryhmätunnit näkyvät kalenterissa ("Katso tulevat tunnit"),
   // yksilöpalveluista sovitaan aika suoraan ("Varaa aika"),
   // tilauksesta tehtävistä (luennot) pyydetään tarjous ("Pyydä tarjous").
@@ -68,7 +72,7 @@ export const serviceCategories: ServiceCategory[] = [
     card: "Ryhmäliikuntaa kahdella tasolla: kevyemmät ja tehokkaammat tunnit.",
     cardLink: "Kaikki liikuntatunnit",
     intro:
-      "Liikunta pitää kehon vahvana ja mielen virkeänä. Säännöllinen treeni parantaa unta, jaksamista ja ryhtiä, ja ryhmässä liikkuminen on hauskempaa. Valitse tahti, joka tuntuu hyvältä tänään.",
+      "Liikunta pitää kehon vahvana ja mielen virkeänä. Säännöllinen treeni parantaa unenlaatua, tukee jaksamista ja parantaa toimintakykyä. Ryhmässä liikkuminen on lisäksi hauskempaa.",
     services: [
       {
         title: "Vesijumppa",
@@ -83,14 +87,19 @@ export const serviceCategories: ServiceCategory[] = [
         suitsFor: "Aloittelijoille ja istumatyön vastapainoksi",
       },
       {
+        title: "Kuminauhajumppa",
+        description: "Kevyt vastuskuminauha tarjoaa tehokkaan ja nivelystävällisen treenin. Sen avulla muokkaat lihaksia, parannat ryhtiä ja treenaat turvallisesti. Vastus mukautuu saumattomasti omaan kuntotasoosi, joten laji sopii loistavasti niin aloittelijoille kuin kokeneille liikkujillekin.",
+        icon: "band", booking: "ryhma", level: "kevyt",
+      },
+      {
         title: "HIIT",
-        description: "Lyhyitä, kovatehoisia jaksoja ja palautuksia. Paljon tehoa lyhyessä ajassa, ja jokainen tekee omalla tasollaan.",
+        description: "Korkean intensiteetin intervalliharjoittelu koostuu lyhyistä, kovatehoisista työjaksoista ja lyhyistä palautusjaksoista. Tehokas ja nopea tunti, jonka jokainen voi suorittaa omalla tasollaan.",
         icon: "bolt", booking: "ryhma", level: "tehokas",
-        suitsFor: "Sykettä kaipaaville, liikkeistä on helpommat versiot",
+        suitsFor: "Sykettä kaipaaville, liikkeistä helpommat variaatiot olemassa",
       },
       {
         title: "Circuit",
-        description: "Kiertoharjoittelua, jossa vaihdetaan pisteeltä toiselle. Lihaskuntoa ja hikeä vaihtelevasti.",
+        description: "Kiertoharjoittelutreeni, jossa kierretään erilaisia treenipisteitä. Pisteillä harjoitetaan monipuolisesti lihaskuntoa, nostetaan sykkeitä ja harjoitetaan mm. kehonhallintaa ja tasapainoa.",
         icon: "circuit", booking: "ryhma", level: "tehokas",
         suitsFor: "Vaihtelua treeniin kaipaaville, kaikille kuntotasoille",
       },
@@ -102,15 +111,23 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         title: "RVP",
-        description: "Reidet, vatsa ja pakarat. Vahva keskivartalo ja alakroppa näkyvät ryhdissä ja arjen jaksamisessa.",
+        description: "Eli tutummin reisi-vatsa-pakara-tunti, jolla keskitytään vahvistamaan juuri näitä lihasryhmiä. Vahva keskivartalo sekä reidet ja pakarat parantavat kehonhallintaa, ryhtiä ja helpottavat arjessa jaksamista.",
         icon: "core", booking: "ryhma", level: "tehokas",
-        suitsFor: "Kaikille kuntotasoille, keskivartalon vahvistamiseen",
+        suitsFor: "Lihaskuntoa ja perusliikkeiden hallintaa kaipaaville",
       },
       {
         title: "Tanssilliset tunnit",
-        description: "Musiikkia ja helppoja askelsarjoja. Tärkeintä on liikkumisen ilo, ei täydelliset liikkeet.",
-        icon: "music", booking: "ryhma", level: "kevyt",
-        suitsFor: "Kaikille musiikista nauttiville, tanssitaustaa ei tarvita",
+        variants: [
+          {
+            title: "Vauhdikas tanssillinen tunti",
+            text: "Tule nauttimaan liikunnan ilosta vauhdikkaalle tanssitunnille! Tunnilla hikoillaan mukaansatempaavien rytmien ja helppojen askelsarjojen tahdissa ilman monimutkaisia koreografioita. Täällä syke nousee ja hymy pysyy huulilla alusta loppuun. Aiempaa tanssitaustaa ei tarvita – tärkeintä on rento fiilis ja hyvä musiikki. Tule mukaan ja anna rytmin viedä!",
+          },
+          {
+            title: "Koreografiatunti ryhmän toiveiden mukaan",
+            text: "Haluatko oppia näyttävän tanssisarjan hyvässä porukassa? Tällä tunnilla rakennetaan ja hiotaan yhdessä yksi yhtenäinen koreografia ryhmän omien musiikki- ja tyylitoiveiden pohjalta. Etenemme rauhallisesti askel askeleelta, joten aiempaa tanssikokemusta ei tarvita. Tule haastamaan itseäsi, pitämään hauskaa ja kokemaan onnistumisen riemua rennossa ilmapiirissä.",
+          },
+        ],
+        icon: "music", booking: "ryhma", level: "tehokas",
       },
     ],
   },
@@ -118,35 +135,42 @@ export const serviceCategories: ServiceCategory[] = [
     id: "hyvinvointi",
     label: "Hyvinvointi",
     path: "/hyvinvointi/",
-    heading: "Rentoutus, jooga ja venyttely",
-    card: "Rentoutusta, joogaa ja venyttelyä palautumiseen.",
+    heading: "Pilates, rentoutus, jooga ja venyttely",
+    card: "Pilatesta, rentoutusta, joogaa ja venyttelyä palautumiseen.",
     cardLink: "Hyvinvointipalvelut",
     intro:
       "Palautuminen on osa hyvinvointia. Rauhoittuminen, venyttely ja oman kehon tunteminen auttavat jaksamaan arjessa ja treenissä.",
     services: [
       {
+        title: "Pilates",
+        description: "Pilates on rauhallinen ja tehokas liikuntamuoto, joka vahvistaa erityisesti keskivartalon lihaksia ja parantaa kehonhallintaa. Tunnilla tehdään hallittuja liikkeitä omaan hengitykseen keskittyen. Harjoittelu sopii eri-ikäisille ja -tasoisille liikkujille. Pilatesharjoittelu auttaa parantamaan ryhtiä, tasapainoa sekä kehon kokonaisvaltaista hyvinvointia.",
+        icon: "pilates", booking: "ryhma",
+      },
+      {
         title: "Äänimaljarentoutus",
-        description: "Äänimaljojen soinnit ja värähtely auttavat kehoa ja mieltä rauhoittumaan. Sinä lepäät makuulla, minä soitan.",
+        description: "Äänimaljarentoutus on rauhoittava hetki, jossa maljojen lempeät äänet ja värähtelyt auttavat rentoutumaan sekä irrottautumaan arjen kiireestä. Tunnilla voit pysähtyä kuuntelemaan kehoasi, syventää hengitystäsi ja antaa mielen levätä.",
         icon: "bowl", booking: "ryhma",
-        suitsFor: "Kaikille, jotka kaipaavat pysähtymistä arjen keskellä",
+        suitsFor: "Kaikille, jotka kaipaavat palautumista, rauhaa ja kokonaisvaltaista hyvinvointia",
+        note: "Äänimaljarentoutusta ei yleensä suositella henkilöille, joilla on sydämentahdistin, epilepsia tai vakava sydänsairaus tai jotka ovat raskaana (ensimmäinen raskauskolmannes).",
       },
       {
         title: "Kristallimaljarentoutus",
-        description: "Kristallimaljojen kirkas, pitkään soiva ääni. Hetki, jossa saa vain olla.",
+        description: "Kristallimaljarentoutus tarjoaa rauhoittavan hetken pysähtymiseen ja palautumiseen. Kristallimaljojen kirkkaat äänet ja värähtelyt johdattavat sinut lempeästi rentoutumisen äärelle, samalla kun hengitys tasaantuu ja mieli saa levätä.",
         icon: "crystal", booking: "ryhma",
-        suitsFor: "Rauhoittumista ja hiljentymistä kaipaaville",
+        suitsFor: "Kaikille, jotka kaipaavat palautumista, rauhaa ja kokonaisvaltaista hyvinvointia",
+        note: "Kristallimaljarentoutusta ei yleensä suositella ilman ennakkokeskustelua lääkärin kanssa henkilöille, joilla on epilepsia, sydämentahdistin tai muu sähköinen implantti, raskaus (ensimmäinen kolmannes), voimakas ääniherkkyys, tinnitus tai migreeni.",
       },
       {
         title: "Yin jooga",
-        description: "Pitkään pidettäviä, rauhallisia asentoja, jotka avaavat kehoa ja opettavat pysähtymään.",
+        description: "Yin jooga on rauhallinen ja palauttava harjoitus, jossa asennoissa viivytään pidempään kehoa kuunnellen. Harjoitus tukee liikkuvuutta, rentoutumista ja läsnäoloa sekä auttaa vapauttamaan kehon jännityksiä lempeästi.",
         icon: "lotus", booking: "ryhma",
-        suitsFor: "Aloittelijoille ja kehonhuoltoa kaipaaville",
+        suitsFor: "Kaikille, jotka kaipaavat pysähtymistä ja palautumista",
       },
       {
         title: "Syvävenyttely",
-        description: "Rauhallista venyttelyä, joka parantaa liikkuvuutta ja auttaa palautumaan treenistä.",
+        description: "Syvävenyttely on rauhallinen harjoitus, jossa keskitytään kehon liikkuvuuteen ja jännitysten vapauttamiseen. Harjoituksessa edetään lempeästi ja hengitystä kuunnellen, ilman suorittamisen painetta. Anna kehollesi aikaa avautua, hengityksen kuljettaa ja mielen rauhoittua.",
         icon: "stretch", booking: "ryhma",
-        suitsFor: "Treenistä palautumiseen ja jäykkyyden avaamiseen",
+        suitsFor: "Palautumista, parempaa liikkuvuutta ja kehon hyvinvointia kaipaaville",
       },
     ],
   },
@@ -158,7 +182,7 @@ export const serviceCategories: ServiceCategory[] = [
     card: "Personal training ja InBody-mittaus sinun tavoitteisiisi sekä hyvinvointiluennot ryhmille.",
     cardLink: "Tutustu valmennukseen",
     intro:
-      "Valmennuksessa keskitytään sinuun: tavoitteisiisi, lähtötasoosi ja arkeesi. InBody-mittaus näyttää, mistä lähdetään ja miten kehitys etenee. Työpaikoille ja ryhmille pidän myös hyvinvointiluentoja.",
+      "Valmennuksessa keskitytään sinuun: lähtötasoosi, tavoitteisiisi sekä elämäntilanteeseesi. InBody-mittaus kertoo, mikä on lähtötasosi ja miten kehitys etenee. Ohjaan myös erilaisia hyvinvointiluentoja ryhmille.",
     services: [
       {
         title: "Personal training",
@@ -168,16 +192,13 @@ export const serviceCategories: ServiceCategory[] = [
       },
       {
         title: "InBody-mittaus",
-        description: "Kehonkoostumusmittaus näyttää lihas- ja rasvamassan sekä nestetasapainon. Hyvä lähtöpiste ja tapa seurata kehitystä.",
+        description: "Kehonkoostumusmittaus näyttää nopeasti ja luotettavasti lihas- ja rasvatasapainon kehossa, viskeraalisen rasvan määrän sekä mm. rasvaprosentin. Konkreettinen apu mittariksi hyvinvointimatkallesi.",
         icon: "chart", booking: "yksilo",
-        suitsFor: "Lähtötason selvittämiseen ja kehityksen seurantaan",
       },
       {
-        // TODO(Amanda): luentojen aiheet ja kesto omin sanoin
         title: "Hyvinvointiluennot",
-        description: "Luento työpaikalle, yhdistykselle tai tapahtumaan: liikunnan ja palautumisen merkitys arjessa, jaksaminen ja kehonhuolto. Sisältö ja kesto sovitaan ryhmän toiveiden mukaan.",
+        description: "Varaa luento työpaikalle, yhdistyksen tapahtumaan tai vaikkapa ystäväporukallesi. Aiheita mm.: liikunnan ja palautumisen merkitys arjessa, oma jaksaminen ja stressinhallinta, kehonhuolto, työergonomia, ravitsemus. Mahdollisuus lisätä myös liikunnallinen hetki luentoon, esim. venyttelytauko, taukojumppa, rentoutusharjoitus, äänimaljarentoutus tai liikunnallisia tehtäviä parin kanssa.",
         icon: "lecture", booking: "tarjous",
-        suitsFor: "Työyhteisöille, yhdistyksille ja tapahtumiin",
       },
     ],
   },

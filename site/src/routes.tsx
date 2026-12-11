@@ -39,14 +39,14 @@ export const routes: Route[] = [
     path: "/liikunta/",
     title: "Ryhmäliikunta: vesijumppa, HIIT ja keppijumppa",
     description:
-      "Vesijumppaa, keppijumppaa, HIIT-, circuit- ja tehotreenejä Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Kevyemmät ja tehokkaammat tunnit.",
+      "Vesijumppaa, keppijumppaa, kuminauhajumppaa, HIIT-, circuit- ja tanssitunteja Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Kevyemmät ja tehokkaammat tunnit.",
     Page: LiikuntaPage,
   },
   {
     path: "/hyvinvointi/",
-    title: "Äänimaljarentoutus, yin jooga ja venyttely",
+    title: "Pilates, äänimaljarentoutus, yin jooga ja venyttely",
     description:
-      "Äänimalja- ja kristallimaljarentoutusta, yin joogaa ja syvävenyttelyä palautumiseen Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.",
+      "Pilatesta, äänimalja- ja kristallimaljarentoutusta, yin joogaa ja syvävenyttelyä palautumiseen Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.",
     Page: HyvinvointiPage,
   },
   {
@@ -60,7 +60,7 @@ export const routes: Route[] = [
     path: "/ryhmille/",
     title: "Hyvinvointia yrityksille ja ryhmille",
     description:
-      "Taukoliikuntaa, rentoutusta ja hyvinvointiluentoja yrityksille, yhdistyksille ja porukoille Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Pyydä tarjous.",
+      "Kokouspäivän Reset, Tahkon Aistipolku, työhyvinvointistartti ja skumppajooga yrityksille, yhdistyksille ja porukoille Pohjois-Savossa. Pyydä tarjous.",
     Page: GroupsPage,
   },
   {

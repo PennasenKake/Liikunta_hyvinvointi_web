@@ -80,11 +80,27 @@ function ServiceCard({ s, iconTone, next }: { s: Service; iconTone: string; next
         </span>
         <h3 className="min-w-0 break-words font-serif text-[28px] font-semibold leading-tight hyphens-auto">{s.title}</h3>
       </div>
-      <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">{s.description}</p>
-      <p className="mt-3 text-[15px] text-muted">
-        <span className="font-semibold text-ink">Sopii: </span>
-        {s.suitsFor.charAt(0).toLowerCase() + s.suitsFor.slice(1)}
-      </p>
+      {s.description && <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">{s.description}</p>}
+      {/* Muunnelmat (esim. Tanssilliset tunnit): kukin oma alaotsikkonsa ja tekstinsä */}
+      {s.variants?.map((v) => (
+        <div key={v.title} className="mt-4">
+          <h4 className="text-[17px] font-semibold text-ink">{v.title}</h4>
+          <p className="mt-1 text-[17px] leading-relaxed text-ink-soft">{v.text}</p>
+        </div>
+      ))}
+      {s.suitsFor && (
+        <p className="mt-3 text-[15px] text-muted">
+          <span className="font-semibold text-ink">Sopii: </span>
+          {s.suitsFor.charAt(0).toLowerCase() + s.suitsFor.slice(1)}
+        </p>
+      )}
+      {/* Huomautus (esim. kenelle maljarentoutusta ei suositella): erottuva, mutta ei hälyttävä */}
+      {s.note && (
+        <p className="mt-3 rounded-xl bg-sand/70 px-4 py-3 text-[14px] leading-relaxed text-ink-soft">
+          <span className="font-semibold text-ink">Huom! </span>
+          {s.note}
+        </p>
+      )}
 
       {/* Alarivi: ryhmätunnilla seuraava tunti kalenterista, yksilöpalvelulla ajanvaraus, luennolla tarjouspyyntö */}
       <div className="mt-auto pt-5">
