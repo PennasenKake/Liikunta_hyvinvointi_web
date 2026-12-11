@@ -6,6 +6,7 @@
 
 import { test, expect, type Page } from "@playwright/test";
 import { site } from "../src/lib/site";
+import { groupPackages } from "../src/lib/groups";
 import { serviceCategories } from "../src/lib/services";
 import AxeBuilder from "@axe-core/playwright";
 
@@ -164,7 +165,8 @@ test.describe("Hakukoneoptimointi", () => {
     expect(data["@type"]).toBe("LocalBusiness");
     expect(data.areaServed.map((a: { name: string }) => a.name)).toEqual(site.areas);
     const services = data.hasOfferCatalog.itemListElement.flatMap((c: { itemListElement: unknown[] }) => c.itemListElement);
-    expect(services).toHaveLength(serviceCategories.reduce((n, c) => n + c.services.length, 0));
+    // Palvelusivujen palvelut + Ryhmille-paketit
+    expect(services).toHaveLength(serviceCategories.reduce((n, c) => n + c.services.length, 0) + groupPackages.length);
 
     // Jakokuva ja canonical täysinä osoitteina (entry-server.tsx: head())
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https?:\/\/.+opengraph-image/);
