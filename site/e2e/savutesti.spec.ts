@@ -579,11 +579,34 @@ test.describe("Virhesivut", () => {
   });
 });
 
+test.describe("Minusta ja Ryhmille", () => {
+  test("Minusta-karuselli vaihtaa kuvan nuolella ja pisteellä", async ({ page }) => {
+    await page.goto("/#minusta");
+    const carousel = page.getByRole("region", { name: "Kuvia Amandasta" });
+    const dots = carousel.getByRole("button", { name: /Näytä kuva/ });
+    await expect(dots).toHaveCount(5);
+    await expect(dots.first()).toHaveAttribute("aria-current", "true");
+    await carousel.getByRole("button", { name: "Seuraava kuva" }).click();
+    await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
+    await dots.nth(4).click();
+    await expect(carousel.getByRole("button", { name: "Seuraava kuva" })).toBeDisabled();
+    await expect(page.getByRole("list", { name: "Koulutukset" }).getByRole("listitem")).toHaveCount(7);
+  });
+
+  test("Ryhmille löytyy päävalikosta ja sivulla on tarjouspyyntö", async ({ page, isMobile }) => {
+    await page.goto("/");
+    await clickNavLink(page, isMobile, "Ryhmille");
+    await expect(page).toHaveURL(/\/ryhmille\/$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Yrityksille ja ryhmille" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Pyydä tarjous" })).toHaveAttribute("href", /^mailto:/);
+  });
+});
+
 // Automaattinen saavutettavuustarkistus (axe-core) kaikille sivuille: WCAG 2.0–2.2 A ja AA.
 // Saavutettavuusseloste lupaa tämän testauksen, joten testi pitää myös lupauksen totena.
 // Vähennetty liike: vierityspaljastuksen häivytys ei vääristä kontrastimittausta kesken animaation.
 test.describe("Saavutettavuus (axe-core)", () => {
-  for (const path of ["/", "/liikunta/", "/hyvinvointi/", "/valmennus/", "/kayttoehdot/", "/tietosuoja/", "/evasteet/", "/saavutettavuus/", "/olematon-sivu"]) {
+  for (const path of ["/", "/liikunta/", "/hyvinvointi/", "/valmennus/", "/ryhmille/", "/kayttoehdot/", "/tietosuoja/", "/evasteet/", "/saavutettavuus/", "/olematon-sivu"]) {
     test(`ei WCAG-virheitä: ${path}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);

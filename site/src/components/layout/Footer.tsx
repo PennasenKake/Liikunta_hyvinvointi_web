@@ -66,7 +66,7 @@ export default function Footer() {
               </p>
             </div>
             <p className="mt-5 max-w-xs leading-relaxed text-sky">
-              Liikuntaa ja rentoutusta Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.
+              Tahkon Amanda auttaa sinua voimaan paremmin – rennosti, turvallisesti ja hyvällä fiiliksellä.
             </p>
             {/* Sähköposti ensisijaisena: Amanda vastaa viesteihin ohjausten välissä */}
             <a

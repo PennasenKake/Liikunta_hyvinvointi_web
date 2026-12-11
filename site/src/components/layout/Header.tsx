@@ -49,7 +49,7 @@ export default function Header() {
           group-data-[scrolled=true]/header: HeaderShell asettaa data-scrolled-attribuutin. */}
       <nav
         aria-label="Päävalikko"
-        className="mx-auto flex h-21 max-w-6xl items-center justify-between gap-4 px-4 transition-[height] duration-300 motion-reduce:transition-none group-data-[scrolled=true]/header:h-16 sm:px-6 lg:h-26 lg:group-data-[scrolled=true]/header:h-18 short:h-16 lg:short:h-16"
+        className="mx-auto flex h-21 max-w-7xl items-center justify-between gap-4 px-4 transition-[height] duration-300 motion-reduce:transition-none group-data-[scrolled=true]/header:h-16 sm:px-6 lg:h-26 lg:group-data-[scrolled=true]/header:h-18 short:h-16 lg:short:h-16"
       >
         {/* Logo ja nimi linkkinä etusivulle. href="/" toimii kaikilta sivuilta (myös 404). */}
         <Link href="/" className={`flex min-w-0 items-center gap-3 rounded-full sm:gap-4 ${focusRing}`}>
@@ -75,7 +75,8 @@ export default function Header() {
         </Link>
 
         {/* Työpöytänavigaatio: näkyvissä xl-leveydestä (1280 px). Kolme palvelusivua alavalikkoineen ei
-            mahdu kapeammalle logon viereen, joten 1024–1279 px käyttää mobiilivalikkoa. */}
+            mahdu kapeammalle logon viereen, joten 1024–1279 px käyttää mobiilivalikkoa.
+            Palkki on sivun sisältöä leveämpi (max-w-7xl), jotta myös Ryhmille mahtuu riville. */}
         <ul className="hidden items-center gap-5 font-medium xl:flex">
           {menu.map((item) =>
             item.children ? (

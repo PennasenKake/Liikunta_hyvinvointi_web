@@ -17,6 +17,7 @@ import "@fontsource/cormorant-garamond/600.css";
 import "@fontsource/cormorant-garamond/700.css";
 import "@fontsource/cormorant-garamond/500-italic.css"; // pienet yläotsikot ja heron kursiivi
 import "@fontsource/cormorant-garamond/600-italic.css";
+import "@fontsource/caveat/latin-600.css"; // Minusta-osion käsialallekirjoitus (vain latinalaiset merkit)
 import "@fontsource-variable/jost"; // muuttuva fontti: kaikki painot yhdessä tiedostossa
 import "./index.css";
 

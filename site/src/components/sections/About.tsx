@@ -1,13 +1,11 @@
 // About.tsx: Minusta-osio.
-// Sisältö tulee tiedostosta lib/about.ts. Jos valokuvaa ei vielä ole,
-// näytetään paikkamerkki samankokoisena, jotta asettelu ei muutu kuvan tullessa.
+// Sisältö tulee tiedostosta lib/about.ts: esittely, allekirjoitus, koulutukset ja kuvat.
+// Kuvat näytetään karusellina (AboutPhotos.tsx).
 
 import LotusMandala from "@/components/ui/LotusMandala";
-import Image from "@/components/ui/Image";
 import SectionHeading from "@/components/ui/SectionHeading";
-import PlaceholderImage from "@/components/ui/PlaceholderImage";
+import AboutPhotos from "./AboutPhotos";
 import { about } from "@/lib/about";
-import { withBase } from "@/lib/paths";
 
 export default function About() {
   return (
@@ -22,22 +20,11 @@ export default function About() {
           <SectionHeading eyebrow="Minusta" title={about.heading} />
         </div>
 
-        {/* Kuva tai paikkamerkki. Molemmilla sama koko (h-[520px] → mobiilissa matalampi).
-            Tabletilla max-w-md estää koko leveyden jättikuvan. */}
-        <div data-reveal className="mx-auto mb-10 w-full min-w-0 max-w-md lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:mb-0 lg:max-w-none">
-          {about.photo ? (
-            <Image
-              src={withBase(about.photo.src)}
-              alt={about.photo.alt}
-              width={640}
-              height={800}
-              // sizes kertoo selaimelle kuvan näyttöleveyden, jotta se lataa sopivan koon
-              sizes="(min-width: 1024px) 420px, 100vw"
-              className="h-96 w-full rounded-xl object-cover sm:h-[520px]"
-            />
-          ) : (
-            <PlaceholderImage label="Kuva Amandasta" className="h-96 rounded-xl sm:h-[520px]" />
-          )}
+        {/* Kuvakaruselli (AboutPhotos): sama kehys kuin yksittäiskuvalla, h-96 → sm:h-[520px].
+            Tabletilla max-w-md estää koko leveyden jättikuvan. Työpöydällä kuva pysyy näkyvissä (sticky),
+            kun kävijä lukee pitkää esittelyä. */}
+        <div data-reveal className="mx-auto mb-10 w-full min-w-0 max-w-md lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mx-0 lg:mb-0 lg:max-w-none lg:self-start">
+          <AboutPhotos photos={about.photos} label="Kuvia Amandasta" />
         </div>
 
         <div data-reveal className="min-w-0 lg:col-start-1 lg:row-start-2 lg:self-start">
@@ -45,10 +32,15 @@ export default function About() {
             {about.paragraphs.map((text) => (
               <p key={text} className="text-lg leading-relaxed text-ink-soft">{text}</p>
             ))}
+            <p className="font-serif text-2xl italic leading-snug text-ink">{about.closing}</p>
+            {/* Allekirjoitus käsialafontilla (Caveat, oma tiedosto main.tsx:ssä) */}
+            <p className="-mt-2 font-hand text-[42px] font-semibold leading-none text-accent">– {about.signature}</p>
           </div>
 
-          {/* Koulutukset "tageina" */}
-          <ul aria-label="Koulutukset ja sertifikaatit" className="mt-7 flex flex-wrap gap-2">
+          <h3 id="koulutukset" className="mt-9 font-serif text-2xl font-semibold">Koulutukset</h3>
+
+          {/* Koulutukset "tageina" otsikon alla */}
+          <ul aria-labelledby="koulutukset" className="mt-4 flex flex-wrap gap-2">
             {about.certifications.map((c) => (
               <li key={c} className="rounded-md bg-white px-3.5 py-2 text-[15px] font-medium">{c}</li>
             ))}
