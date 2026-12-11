@@ -1,5 +1,6 @@
-// Services.tsx: etusivun Palvelut-osio: kolme korttia, jotka vievät palvelujen omille sivuille
-// (Liikunta, Hyvinvointi, Valmennus). Tekstit tulevat services.ts:stä.
+// Services.tsx: etusivun Palvelut-osio: neljä korttia, jotka vievät omille sivuilleen
+// (Liikunta, Hyvinvointi, Valmennus ja Ryhmille). Kolmen ensimmäisen tekstit tulevat services.ts:stä,
+// Ryhmille-kortin tiedot ovat tässä tiedostossa (sivulla ei ole services.ts:n palvelulistaa).
 //
 // Kortit pitävät etusivun lyhyenä: yksityiskohdat, tasojako ja "Sopii"-tekstit ovat omilla sivuillaan
 // (pages/palvelusivu.tsx), joissa Amandan teksteille ja kuville on tilaa.
@@ -35,6 +36,31 @@ export const categoryStyles: Record<
   },
 };
 
+// Kortin tiedot yhtenäisessä muodossa: palvelukategoriat + Ryhmille
+type Card = { id: string; path: string; label: string; text: string; preview: string; link: string; box: string; linkTone: string; photo: Photo };
+
+const cards: Card[] = [
+  ...serviceCategories.map((cat) => {
+    const style = categoryStyles[cat.id];
+    // Kortin palvelulista: neljä ensimmäistä, loput "…"-merkillä
+    const names = cat.services.map((s) => s.title);
+    const preview = names.length > 4 ? `${names.slice(0, 4).join(", ")}…` : names.join(", ");
+    return { id: cat.id, path: cat.path, label: cat.label, text: cat.card, preview, link: cat.cardLink, box: style.box, linkTone: style.link, photo: style.card };
+  }),
+  {
+    id: "ryhmille",
+    path: "/ryhmille/",
+    label: "Ryhmille",
+    text: "Taukoliikuntaa, rentoutusta ja hyvinvointiluentoja yrityksille, yhdistyksille ja porukoille.",
+    preview: "Tyhy-päivät, kokoukset ja juhlat",
+    link: "Yrityksille ja ryhmille",
+    // Liukuväri violetista siniseen: yhdistää muiden korttien sävyt (oma tausta ilman uutta väriä)
+    box: "bg-linear-to-br from-lilac to-sky",
+    linkTone: "text-accent",
+    photo: photos.amandaKentta,
+  },
+];
+
 export default function Services() {
   return (
     <section id="palvelut" aria-labelledby="palvelut-otsikko" className="bg-white px-6 pb-24 pt-24">
@@ -46,48 +72,42 @@ export default function Services() {
           Tunteja eri kuntotasoille. Kysy rohkeasti, jos et tiedä mistä aloittaa.
         </p>
 
-        {/* Puhelimessa kortit allekkain (kuva ylhäällä), tabletilla allekkain vaakakortteina
-            (kuva vasemmalla), työpöydällä kolme rinnakkain. Kolme kapeaa saraketta tabletilla
-            rivittäisi pitkät nimet ("Kristallimaljarentoutus") hankalasti. */}
-        <ul className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
-          {serviceCategories.map((cat) => {
-            const style = categoryStyles[cat.id];
-            // Kortin palvelulista: neljä ensimmäistä, loput "…"-merkillä
-            const names = cat.services.map((s) => s.title);
-            const preview = names.length > 4 ? `${names.slice(0, 4).join(", ")}…` : names.join(", ");
-            return (
-              <li key={cat.id} id={cat.id} data-reveal className="scroll-mt-28">
-                <Link
-                  href={cat.path}
-                  className={`group flex h-full flex-col overflow-hidden rounded-3xl transition sm:flex-row lg:flex-col hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(34,29,74,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none ${style.box}`}
-                >
-                  {/* Kuva: zoomaa hieman hoverissa (ei vähennetyn liikkeen tilassa) */}
-                  <span className="relative block shrink-0 overflow-hidden bg-white/50 sm:w-2/5 lg:w-full">
-                    <Image
-                      src={style.card.src}
-                      srcSet={style.card.srcSet}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 40vw, 100vw"
-                      alt=""
-                      width={style.card.width}
-                      height={style.card.height}
-                      className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none sm:absolute sm:inset-0 sm:aspect-auto sm:h-full lg:static lg:aspect-[16/10] lg:h-auto"
-                    />
-                  </span>
-                  <span className="flex grow flex-col gap-3 p-7 lg:p-8">
-                    <h3 className="font-serif text-[40px] font-bold leading-none">{cat.label}</h3>
-                    <span className="text-[17px] leading-relaxed text-ink-soft">{cat.card}</span>
-                    <span className="text-[15px] text-muted">{preview}</span>
-                    <span className={`mt-auto pt-2 font-semibold ${style.link}`}>
-                      {cat.cardLink}{" "}
-                      <span aria-hidden="true" className="inline-block transition group-hover:translate-x-1 motion-reduce:transition-none">
-                        →
-                      </span>
+        {/* Puhelimessa kortit allekkain (kuva ylhäällä). Tabletilla vaakakortit allekkain (kuva vasemmalla),
+            työpöydällä vaakakortit kahdessa sarakkeessa (2 × 2). Neljä kapeaa pystykorttia rinnakkain
+            rivittäisi pitkät nimet ja tekstit hankalasti. */}
+        <ul className="grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+          {cards.map((c) => (
+            <li key={c.id} id={c.id} data-reveal className="scroll-mt-28">
+              <Link
+                href={c.path}
+                className={`group flex h-full flex-col overflow-hidden rounded-3xl transition sm:flex-row hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(34,29,74,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none ${c.box}`}
+              >
+                {/* Kuva: zoomaa hieman hoverissa (ei vähennetyn liikkeen tilassa) */}
+                <span className="relative block shrink-0 overflow-hidden bg-white/50 sm:w-2/5">
+                  <Image
+                    src={c.photo.src}
+                    srcSet={c.photo.srcSet}
+                    sizes="(min-width: 1024px) 230px, (min-width: 640px) 40vw, 100vw"
+                    alt=""
+                    width={c.photo.width}
+                    height={c.photo.height}
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none sm:absolute sm:inset-0 sm:aspect-auto sm:h-full"
+                  />
+                </span>
+                <span className="flex grow flex-col gap-3 p-7 lg:p-8">
+                  <h3 className="font-serif text-[40px] font-bold leading-none">{c.label}</h3>
+                  <span className="text-[17px] leading-relaxed text-ink-soft">{c.text}</span>
+                  <span className="text-[15px] text-muted">{c.preview}</span>
+                  <span className={`mt-auto pt-2 font-semibold ${c.linkTone}`}>
+                    {c.link}{" "}
+                    <span aria-hidden="true" className="inline-block transition group-hover:translate-x-1 motion-reduce:transition-none">
+                      →
                     </span>
                   </span>
-                </Link>
-              </li>
-            );
-          })}
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

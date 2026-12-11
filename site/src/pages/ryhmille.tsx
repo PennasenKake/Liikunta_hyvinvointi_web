@@ -16,14 +16,14 @@ import { photos } from "@/lib/photos";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 import { site } from "@/lib/site";
 
-const photo = photos.amandaRinne;
+const photo = photos.amandaKentta;
 
 export default function GroupsPage() {
   return (
     <main id="sisalto" tabIndex={-1} className="outline-none">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd("Ryhmille", "/ryhmille/")) }} />
 
-      <section aria-labelledby="sivu-otsikko" className="relative isolate overflow-hidden bg-sky px-6 pb-12 pt-10 lg:pb-16 lg:pt-14">
+      <section aria-labelledby="sivu-otsikko" className="relative isolate overflow-hidden bg-linear-to-b from-lilac-soft to-sky px-6 pb-12 pt-10 lg:pb-16 lg:pt-14">
         <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
           <div>
             <nav aria-label="Murupolku" className="text-[15px] text-muted">

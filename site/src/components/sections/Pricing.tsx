@@ -1,13 +1,17 @@
 // Pricing.tsx: hinnasto.
-// Hinnat tulevat tiedostosta lib/pricing.ts. Rivien välissä on pisteviiva,
-// joka ohjaa silmän palvelun nimestä sen hintaan (perinteinen hinnaston tyyli).
+// Hinnat tulevat tiedostosta lib/pricing.ts ryhmittäin (Ryhmäliikunta, Valmennus, Hyvinvointi,
+// Yrityksille ja ryhmille, Lahjakortti). Rivien välissä on pisteviiva, joka ohjaa silmän
+// palvelun nimestä sen hintaan (perinteinen hinnaston tyyli).
 
 import SectionHeading from "@/components/ui/SectionHeading";
-import { prices, pricingNote } from "@/lib/pricing";
+import { priceGroups, pricingNote } from "@/lib/pricing";
 import LotusMandala from "@/components/ui/LotusMandala";
 import { quoteHref } from "@/lib/contact";
 import { site } from "@/lib/site";
 import EmailText from "@/components/ui/EmailText";
+
+// Ryhmän otsikosta id (aria-labelledby): "Yrityksille ja ryhmille" → "yrityksille-ja-ryhmille"
+const slug = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
 
 export default function Pricing() {
   return (
@@ -17,29 +21,51 @@ export default function Pricing() {
           Työpöydällä (lg) kaksi sivuilla, puhelimessa ja tabletilla yksi pieni vasemmassa yläkulmassa. */}
       <LotusMandala className="-left-28 -top-20 w-56 opacity-40 lg:-left-[290px] lg:top-20 lg:w-[440px] xl:-left-[270px] xl:top-16 xl:w-[580px] xl:opacity-45" />
       <LotusMandala className="hidden opacity-40 lg:-right-[250px] lg:bottom-10 lg:block lg:w-[380px] xl:-right-[230px] xl:w-[500px] xl:opacity-45" />
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading title="Hinnasto" intro={pricingNote} align="center" />
 
-        {/* <dl> eli kuvauslista on semanttisesti oikea nimi–arvo-pareille (palvelu–hinta) */}
-        <dl>
-          {prices.map((p) => (
-            <div key={p.name} data-reveal className="flex items-baseline gap-4 border-b border-line py-5">
-              <dt className="min-w-0 shrink">
-                <span className="block text-[19px] font-semibold">{p.name}</span>
-                <span className="mt-1 block text-[15px] text-muted">{p.detail}</span>
-              </dt>
-              {/* Pisteviiva täyttää välin. Koriste, joten ruudunlukija ohittaa sen.
-                  -translate-y-1.5 nostaa viivan tekstin perusviivan tasolle. */}
-              <span aria-hidden="true" className="min-w-8 grow -translate-y-1.5 border-b-2 border-dotted border-border" />
-              {/* whitespace-nowrap: hinta ei rivity kahdelle riville */}
-              <dd className="whitespace-nowrap font-serif text-[30px] font-bold text-accent">{p.price}</dd>
-            </div>
+        {/* Ryhmät kahdessa palstassa työpöydällä (columns: lukujärjestys ylhäältä alas, sitten
+            oikea palsta), muuten allekkain. break-inside-avoid: ryhmä ei katkea palstojen väliin. */}
+        <div className="gap-16 lg:columns-2">
+          {priceGroups.map((g) => (
+            <section key={g.title} aria-labelledby={`hinnat-${slug(g.title)}`} className="mb-12 break-inside-avoid">
+              <h3 id={`hinnat-${slug(g.title)}`} className="font-serif text-[28px] font-semibold leading-tight">
+                {g.title}
+              </h3>
+              {g.note && <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{g.note}</p>}
+
+              {/* <dl> eli kuvauslista on semanttisesti oikea nimi–arvo-pareille (palvelu–hinta) */}
+              <dl className="mt-2">
+                {g.items.map((p) => (
+                  <div key={`${p.name}-${p.detail}`} data-reveal className="flex items-baseline gap-4 border-b border-line py-4">
+                    <dt className="min-w-0 shrink">
+                      <span className="block text-[18px] font-semibold">{p.name}</span>
+                      {p.detail && <span className="mt-1 block text-[15px] leading-snug text-muted">{p.detail}</span>}
+                    </dt>
+                    {/* Pisteviiva täyttää välin. Koriste, joten ruudunlukija ohittaa sen. */}
+                    <span aria-hidden="true" className="min-w-6 grow -translate-y-1.5 border-b-2 border-dotted border-border" />
+                    <dd className="whitespace-nowrap text-right">
+                      <span className="font-serif text-[28px] font-bold text-accent">
+                        {p.from && <span className="mr-1 font-sans text-[15px] font-medium text-muted">alk.</span>}
+                        {p.price}
+                      </span>
+                      {p.unit && <span className="block text-[14px] text-muted">{p.unit}</span>}
+                      {p.was && (
+                        <span className="block text-[14px] text-muted">
+                          norm. <s>{p.was}</s>
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           ))}
-        </dl>
+        </div>
 
         {/* Kysy tarjous: valmis sähköpostipohja (kuten Amandan vanhalla sivulla).
             Osoite myös tekstinä, jos painike ei avaa sähköpostiohjelmaa. */}
-        <div data-reveal className="mt-12 rounded-2xl border border-border bg-lilac-soft/70 px-6 py-8 text-center sm:px-10">
+        <div data-reveal className="mx-auto mt-4 max-w-3xl rounded-2xl border border-border bg-lilac-soft/70 px-6 py-8 text-center sm:px-10">
           <h3 className="font-serif text-[clamp(1.75rem,4vw,2.25rem)] font-semibold leading-tight">Kysy tarjous</h3>
           <p className="mx-auto mt-2 max-w-[48ch] text-[17px] leading-relaxed text-ink-soft">
             Yritykselle, ryhmälle tai omaan tapahtumaan. Kerro toiveesi, niin vastaan sähköpostilla ohjausten välissä.

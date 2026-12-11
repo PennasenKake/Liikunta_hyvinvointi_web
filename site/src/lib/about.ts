@@ -25,6 +25,6 @@ export const about = {
     "Pilatesohjaaja",
   ],
 
-  // Karusellin kuvat. Paras ensin: se näkyy heti ja hakukoneet/somejaot poimivat sen.
-  photos: [photos.amandaRinne, photos.amandaTalvi, photos.amandaRanta, photos.amandaKentta, photos.amandaSali],
+  // Karusellin kuvat (Amandan valinta 11.12.2026): talvi, ranta ja kenttä. Ensimmäinen näkyy heti.
+  photos: [photos.amandaTalvi, photos.amandaRanta, photos.amandaKentta],
 };
