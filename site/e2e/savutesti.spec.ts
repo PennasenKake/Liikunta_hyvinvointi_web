@@ -313,7 +313,8 @@ test.describe("Lootusmandala", () => {
     const price = page.locator("#hinnasto dd").first();
     await price.scrollIntoViewIfNeeded();
     const box = (await price.boundingBox())!;
-    const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [box.x + box.width / 2, box.y + box.height / 2]);
+    // Osuma hintaan tai sen sisäosaan (hinta, "alk.", yksikkö), ei koristeeseen
+    const hit = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest("dd")?.tagName, [box.x + box.width / 2, box.y + box.height / 2]);
     expect(hit).toBe("DD");
     // Windowsin suuri kontrasti: koriste pois
     await page.emulateMedia({ forcedColors: "active" });
@@ -510,10 +511,11 @@ test.describe("Navigaatio", () => {
 });
 
 test.describe("Palvelut", () => {
-  test("etusivulla on kolme korttia, jotka vievät palvelujen omille sivuille", async ({ page }) => {
+  test("etusivulla on palvelukortit ja Ryhmille-kortti, jotka vievät omille sivuilleen", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator("#palvelut").getByRole("link");
-    await expect(cards).toHaveCount(serviceCategories.length);
+    await expect(cards).toHaveCount(serviceCategories.length + 1);
+    await expect(cards.last()).toHaveAttribute("href", /\/ryhmille\/$/);
     for (const [i, cat] of serviceCategories.entries()) {
       await expect(cards.nth(i)).toHaveAttribute("href", new RegExp(`${cat.path}$`));
       await expect(cards.nth(i).getByRole("heading", { level: 3, name: cat.label })).toBeVisible();
@@ -584,13 +586,21 @@ test.describe("Minusta ja Ryhmille", () => {
     await page.goto("/#minusta");
     const carousel = page.getByRole("region", { name: "Kuvia Amandasta" });
     const dots = carousel.getByRole("button", { name: /Näytä kuva/ });
-    await expect(dots).toHaveCount(5);
+    await expect(dots).toHaveCount(3);
     await expect(dots.first()).toHaveAttribute("aria-current", "true");
     await carousel.getByRole("button", { name: "Seuraava kuva" }).click();
     await expect(dots.nth(1)).toHaveAttribute("aria-current", "true");
-    await dots.nth(4).click();
+    await dots.nth(2).click();
     await expect(carousel.getByRole("button", { name: "Seuraava kuva" })).toBeDisabled();
     await expect(page.getByRole("list", { name: "Koulutukset" }).getByRole("listitem")).toHaveCount(7);
+  });
+
+  test("Palvelut-osiossa on Ryhmille-kortti", async ({ page }) => {
+    await page.goto("/#palvelut");
+    const cards = page.locator("#palvelut > div > ul > li");
+    await expect(cards).toHaveCount(4);
+    await page.locator("#palvelut").getByRole("link", { name: /Ryhmille/ }).click();
+    await expect(page).toHaveURL(/\/ryhmille\/$/);
   });
 
   test("Ryhmille löytyy päävalikosta ja sivulla on tarjouspyyntö", async ({ page, isMobile }) => {

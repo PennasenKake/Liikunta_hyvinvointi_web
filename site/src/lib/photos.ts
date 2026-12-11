@@ -68,7 +68,6 @@ export const photos = {
   amandaTalvi: photo("amanda-talvi.jpg", "Amanda hymyilee talvella pipo päässä ja huivi kaulassa", 1080, 1401),
   amandaRanta: photo("amanda-ranta.jpg", "Amanda hiekkarannalla järven äärellä kesällä", 1200, 1600),
   amandaKentta: photo("amanda-kentta.jpg", "Amanda tekonurmikentällä joogamatto ja vesipullo kädessä", 480, 640),
-  amandaSali: photo("amanda-sali.jpg", "Amanda salissa joogamatto kainalossa", 480, 640),
   kynttilatSali: photo("kynttilat-sali.jpg", "Kynttilät ja kuusenoksat rauhoittumishetkeä varten salissa", 1200, 1600),
 } satisfies Record<string, Photo>; // satisfies: tarkistaa tyypin, mutta säilyttää avainten nimet automaattitäydennystä varten
 
