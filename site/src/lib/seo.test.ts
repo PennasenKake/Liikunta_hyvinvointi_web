@@ -19,6 +19,18 @@ describe("LocalBusiness-rakennetieto", () => {
     expect(lb.areaServed.map((a) => a.name)).toEqual([...site.areas]);
   });
 
+  it("Ryhmille-paketit ovat omana palveluluettelonaan ja hinnoissa ei ole kaksoisnimiä", () => {
+    const catalogs = lb.hasOfferCatalog.itemListElement.map((c) => c.name);
+    expect(catalogs).toContain("Ryhmille");
+    const names = (lb.makesOffer ?? []).map((o) => o.name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("yrittäjä koulutuksineen on rakennetiedossa", () => {
+    expect(lb.founder.name).toBe("Amanda Laakkonen");
+    expect(lb.founder.hasCredential.length).toBeGreaterThan(0);
+  });
+
   it("verkkosivusto viittaa yritykseen samalla tunnisteella (@id)", () => {
     expect(websiteJsonLd().publisher["@id"]).toBe(lb["@id"]);
   });

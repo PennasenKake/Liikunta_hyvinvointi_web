@@ -12,6 +12,8 @@
 import { site } from "./site";
 import { serviceCategories } from "./services";
 import { priceValue, prices } from "./pricing";
+import { groupPackages } from "./groups";
+import { about } from "./about";
 import type { CalendarEvent } from "./calendar";
 
 // Ympäristömuuttuja VITE_SITE_URL (.env.local tai hostingin asetukset). Oletuksena tuotanto-osoite.
@@ -27,7 +29,7 @@ export const NOINDEX = import.meta.env.VITE_NOINDEX === "1";
 
 // Sisällön päivityspäivä sitemapia varten. Kiinteä arvo eikä new Date(): build ei vaihda
 // päivämäärää turhaan. Päivitä, kun sisältö muuttuu.
-export const CONTENT_UPDATED = "2026-11-27";
+export const CONTENT_UPDATED = "2026-12-11";
 
 // Google Search Consolen vahvistuskoodi (metatagi). Suositus on DNS-vahvistus Cloudflaressa,
 // jolloin tätä ei tarvita. Tyhjä = ei tagia.
@@ -53,7 +55,16 @@ export function localBusinessJsonLd() {
     "@id": `${SITE_URL}/#yritys`,
     name: site.name,
     description:
-      "Ryhmäliikuntaa, personal trainingia, äänimaljarentoutusta, joogaa ja InBody-mittauksia Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.",
+      "Ryhmäliikuntaa, pilatesta, joogaa, äänimaljarentoutusta, personal trainingia, InBody-mittauksia ja työhyvinvointipaketteja yrityksille Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.",
+    // Yrittäjä ja ohjaaja: nimi, koulutukset ja osaaminen (E-E-A-T: kuka palvelun takana on)
+    founder: {
+      "@type": "Person",
+      name: "Amanda Laakkonen",
+      jobTitle: "Liikuntaneuvoja ja personal trainer",
+      url: `${SITE_URL}/#minusta`,
+      alumniOf: { "@type": "EducationalOrganization", name: "Pajulahden urheiluopisto" },
+      hasCredential: about.certifications.map((name) => ({ "@type": "EducationalOccupationalCredential", name })),
+    },
     url: SITE_URL,
     telephone: site.phoneHref.replace("tel:", ""), // Kansainvälinen muoto +358...
     email: site.email,
@@ -71,7 +82,7 @@ export function localBusinessJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Palvelut",
-      itemListElement: serviceCategories.map((cat) => ({
+      itemListElement: [...serviceCategories.map((cat) => ({
         "@type": "OfferCatalog",
         name: cat.label,
         url: `${SITE_URL}${cat.path}`,
@@ -80,6 +91,18 @@ export function localBusinessJsonLd() {
           itemOffered: { "@type": "Service", name: s.title, description: s.description ?? s.variants?.map((v) => `${v.title}: ${v.text}`).join(" ") },
         })),
       })),
+      // Ryhmille-paketit (groups.ts) omana luettelonaan
+      ].concat([
+        {
+          "@type": "OfferCatalog",
+          name: "Ryhmille",
+          url: `${SITE_URL}/ryhmille/`,
+          itemListElement: groupPackages.map((g) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: g.title, description: g.intro },
+          })),
+        },
+      ]),
     },
     // Hinnasto hintoineen, kun Amandan hinnat ovat pricing.ts:ssä (paikkamerkkejä ei ilmoiteta)
     ...(priced.length > 0
@@ -87,10 +110,16 @@ export function localBusinessJsonLd() {
           priceRange: `${Math.min(...values)}–${Math.max(...values)} €`,
           makesOffer: priced.map((p) => ({
             "@type": "Offer",
-            name: p.name,
+            // Sama palvelu eri muodoissa (yksilö/pari) erotetaan nimessä: "Äänimaljahoito (Yksilö · 45 min)"
+            name: prices.filter((q) => q.name === p.name).length > 1 ? `${p.name} (${p.detail})` : p.name,
             description: p.detail,
-            price: p.value,
-            priceCurrency: "EUR",
+            // "alk."-hinta on vähimmäishinta, ryhmähinnassa yksikkö (esim. "/ 10 hlö")
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              ...(p.from ? { minPrice: p.value } : { price: p.value }),
+              priceCurrency: "EUR",
+              ...(p.unit ? { unitText: p.unit.replace(/^\/\s*/, "") } : {}),
+            },
           })),
         }
       : {}),

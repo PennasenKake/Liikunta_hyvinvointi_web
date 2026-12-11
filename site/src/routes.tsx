@@ -31,7 +31,7 @@ export const routes: Route[] = [
     path: "/",
     title: "Liikunta ja hyvinvointi Tahko, Kuopio, Siilinjärvi | Tahkon Amanda",
     description:
-      "Vesijumppa, HIIT, jooga, äänimaljarentoutus ja personal training Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Katso tulevat tunnit ja ilmoittaudu.",
+      "Vesijumppa, HIIT, pilates, äänimaljarentoutus ja personal training Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Katso tulevat tunnit ja ilmoittaudu.",
     Page: Home,
   },
   // Palvelujen omat sivut (pages/palvelusivu.tsx, sisältö services.ts:stä)
@@ -39,12 +39,12 @@ export const routes: Route[] = [
     path: "/liikunta/",
     title: "Ryhmäliikunta: vesijumppa, HIIT ja keppijumppa",
     description:
-      "Vesijumppaa, keppijumppaa, kuminauhajumppaa, HIIT-, circuit- ja tanssitunteja Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Kevyemmät ja tehokkaammat tunnit.",
+      "Vesijumppaa, kuminauhajumppaa, HIIT-, circuit- ja tanssitunteja Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Kevyemmät ja tehokkaammat tunnit.",
     Page: LiikuntaPage,
   },
   {
     path: "/hyvinvointi/",
-    title: "Pilates, äänimaljarentoutus, yin jooga ja venyttely",
+    title: "Pilates, äänimaljat, yin jooga ja venyttely",
     description:
       "Pilatesta, äänimalja- ja kristallimaljarentoutusta, yin joogaa ja syvävenyttelyä palautumiseen Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.",
     Page: HyvinvointiPage,
