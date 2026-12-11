@@ -98,7 +98,7 @@ export default function Hero() {
             Liikettä ja lepoa <span className="whitespace-nowrap">Pohjois-Savossa</span>
           </h1>
           <p className="mb-7 max-w-[46ch] text-lg leading-relaxed text-ink-soft sm:text-xl short:mb-4 short:text-base">
-            Vesijumppaa, joogaa, HIIT-tunteja ja äänimaljarentoutusta Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla.
+            Vesijumppaa, joogaa, pilatesta ja äänimaljarentoutuksia Tahkolla, Kuopiossa, Rautavaaralla ja Siilinjärvellä.
           </p>
 
           {/* Kaksi eri tehtävää: tunnit (pää) ja yhteydenotto sähköpostilla */}
