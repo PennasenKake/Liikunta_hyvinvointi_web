@@ -44,6 +44,7 @@
 @theme {
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Jost Variable", system-ui, sans-serif;
+  --font-hand: "Caveat", "Segoe Script", cursive; /* allekirjoitus */
 }
 
 body {

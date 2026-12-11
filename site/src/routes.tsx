@@ -13,6 +13,7 @@ import PrivacyPage from "@/pages/tietosuoja";
 import CookiesPage from "@/pages/evasteet";
 import AccessibilityPage from "@/pages/saavutettavuus";
 import { HyvinvointiPage, LiikuntaPage, ValmennusPage } from "@/pages/palvelusivu";
+import GroupsPage from "@/pages/ryhmille";
 
 export type Route = {
   path: string;            // Osoite, aina kauttaviivaan päättyvä ("/", "/tietosuoja/")
@@ -54,6 +55,13 @@ export const routes: Route[] = [
     description:
       "Personal training omaan tavoitteeseen, InBody-kehonkoostumusmittaus ja hyvinvointiluennot työpaikoille ja ryhmille Pohjois-Savossa.",
     Page: ValmennusPage,
+  },
+  {
+    path: "/ryhmille/",
+    title: "Hyvinvointia yrityksille ja ryhmille",
+    description:
+      "Taukoliikuntaa, rentoutusta ja hyvinvointiluentoja yrityksille, yhdistyksille ja porukoille Tahkolla, Siilinjärvellä, Kuopiossa ja Rautavaaralla. Pyydä tarjous.",
+    Page: GroupsPage,
   },
   {
     path: "/kayttoehdot/",

@@ -9,12 +9,24 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import InstagramCarousel from "./InstagramCarousel";
 import { galleryPosts } from "@/lib/gallery";
 
-// Neljä hyötyä. Data komponentin yläpuolella, jotta tekstejä on helppo muokata.
+// Neljä hyötyä (Amandan tekstit 11.12.2026). Data komponentin yläpuolella, jotta tekstejä on helppo muokata.
 const benefits = [
-  { title: "Mieli", text: "Liikunta purkaa stressiä ja kohentaa mielialaa, usein jo saman päivän aikana." },
-  { title: "Uni", text: "Liikkuva päivä syventää unta, ja hyvin nukuttu yö palauttaa kehon ja mielen." },
-  { title: "Keho", text: "Lihaskunto, liikkuvuus ja tasapaino pitävät arjen kevyenä ja ehkäisevät kipuja." },
-  { title: "Lepo", text: "Rentoutus ja venyttely auttavat palautumaan, jolloin treenistä on enemmän hyötyä." },
+  {
+    title: "Mieli",
+    text: "Liikunta vapauttaa mielihyvähormoneja, lievittää tehokkaasti stressiä ja kirkastaa ajatuksia. Se kohottaa mielialaa välittömästi, vähentää ahdistusta sekä vahvistaa arjessa jaksamista.",
+  },
+  {
+    title: "Uni",
+    text: "Säännöllinen liikunta nopeuttaa nukahtamista, syventää palauttavaa unta ja tasapainottaa vuorokausirytmiä. Se vähentää yöllistä heräilyä sekä auttaa heräämään virkeämpänä.",
+  },
+  {
+    title: "Keho",
+    text: "Liikunta vahvistaa lihaksia, luustoa ja sydäntä, parantaa liikkuvuutta sekä vilkastuttaa aineenvaihduntaa. Liikunta ylläpitää toimintakykyä ja antaa virtaa arkeen.",
+  },
+  {
+    title: "Lepo",
+    text: "Levolla ja palautumisella on tärkeä rooli hyvinvoinnissa. Riittävä lepo ehkäisee rasitusvammoja, tasapainottaa hermostoa sekä varmistaa, että energiaa ja hyvää fiilistä riittää arkeen ja seuraaviinkin liikuntahetkiin.",
+  },
 ];
 
 // Ruudunlukijan tekstit galleriakarusellille

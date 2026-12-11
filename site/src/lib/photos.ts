@@ -63,6 +63,12 @@ export const photos = {
   aanimaljatMatto: photo("aanimaljat-matto.jpg", "Äänimaljoja ja lootuskynttilöitä taljalla peilisalin lattialla", 1200, 1600),
   aanimaljatPeilisali: photo("aanimaljat-peilisali.jpg", "Äänimaljat taljalla valoisassa salissa, taustalla peilit ja kynttilät", 480, 640),
   aanimaljatMaisemaseina: photo("aanimaljat-maisemaseina.jpg", "Äänimaljat ja kynttilät taljalla, taustalla tunturimaisema seinällä", 480, 640),
+  // Amandan omat kuvat 11.12.2026 (Minusta-osion karuselli; pienennetty, metatiedot poistettu)
+  amandaRinne: photo("amanda-rinne.jpg", "Amanda Tahkon rinteen näköalatasanteella, taustalla järvimaisema", 1080, 1266),
+  amandaTalvi: photo("amanda-talvi.jpg", "Amanda hymyilee talvella pipo päässä ja huivi kaulassa", 1080, 1401),
+  amandaRanta: photo("amanda-ranta.jpg", "Amanda hiekkarannalla järven äärellä kesällä", 1200, 1600),
+  amandaKentta: photo("amanda-kentta.jpg", "Amanda tekonurmikentällä joogamatto ja vesipullo kädessä", 480, 640),
+  amandaSali: photo("amanda-sali.jpg", "Amanda salissa joogamatto kainalossa", 480, 640),
   kynttilatSali: photo("kynttilat-sali.jpg", "Kynttilät ja kuusenoksat rauhoittumishetkeä varten salissa", 1200, 1600),
 } satisfies Record<string, Photo>; // satisfies: tarkistaa tyypin, mutta säilyttää avainten nimet automaattitäydennystä varten
 

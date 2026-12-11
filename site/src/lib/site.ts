@@ -37,6 +37,7 @@ export const site = {
     { label: "Liikunta", href: "/liikunta/" },
     { label: "Hyvinvointi", href: "/hyvinvointi/" },
     { label: "Valmennus", href: "/valmennus/" },
+    { label: "Ryhmille", href: "/ryhmille/" }, // yritykset ja ryhmät; ei alavalikkoa
     { label: "Hinnasto", href: "/#hinnasto" },
     { label: "Minusta", href: "/#minusta" },
     // Yhteystiedot ovat alatunnisteessa (id="yhteystiedot"): puhelin, sähköposti ja alueet
@@ -48,6 +49,7 @@ export const site = {
     { label: "Liikunta", href: "/liikunta/" },
     { label: "Hyvinvointi", href: "/hyvinvointi/" },
     { label: "Valmennus", href: "/valmennus/" },
+    { label: "Ryhmille", href: "/ryhmille/" },
     { label: "Hinnasto", href: "/#hinnasto" },
     { label: "Minusta", href: "/#minusta" },
     { label: "Tulevat tunnit", href: "/#kalenteri" },

@@ -21,8 +21,8 @@ import HeroSlides from "./HeroSlides";
 import NextClass from "./NextClass";
 import { contactHref } from "@/lib/contact";
 
-// TODO(Amanda): koulutus ja kokemusvuodet (docs/sisalto.md). Hakasulkeissa = paikkamerkki.
-const trust = ["[Koulutus, esim. liikunnanohjaaja]", "[X] vuotta ohjaajana", site.areas.join(" · ")];
+// Luottamusrivi: koulutus, kokemus ja alueet (Amandan tekstit 11.12.2026)
+const trust = ["Liikuntaneuvoja ja personal trainer", "10 vuotta ohjaajana", site.areas.join(" · ")];
 
 function Check() {
   return (
