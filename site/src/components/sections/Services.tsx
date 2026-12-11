@@ -10,6 +10,7 @@ import Image from "@/components/ui/Image";
 import Link from "@/components/ui/Link";
 import { photos, type Photo } from "@/lib/photos";
 import { serviceCategories, type ServiceCategory } from "@/lib/services";
+import { groupPackages } from "@/lib/groups";
 
 // Osan ilme: sama värikoodi etusivun kortissa, palvelusivulla ja "Tutustu myös" -korteissa.
 // photo = palvelusivun yläosan kuva, card = korttien kuva (vaakarajaus, vähintään 1200 px tarkka).
@@ -52,7 +53,7 @@ const cards: Card[] = [
     path: "/ryhmille/",
     label: "Ryhmille",
     text: "Taukoliikuntaa, rentoutusta ja hyvinvointiluentoja yrityksille, yhdistyksille ja porukoille.",
-    preview: "Tyhy-päivät, kokoukset ja juhlat",
+    preview: groupPackages.map((g) => g.title).join(", "),
     link: "Yrityksille ja ryhmille",
     // Liukuväri violetista siniseen: yhdistää muiden korttien sävyt (oma tausta ilman uutta väriä)
     box: "bg-linear-to-br from-lilac to-sky",

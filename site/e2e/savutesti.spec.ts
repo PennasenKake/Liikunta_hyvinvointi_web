@@ -529,7 +529,9 @@ test.describe("Palvelut", () => {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(cat.heading);
       for (const s of cat.services) {
         await expect(page.getByRole("heading", { level: 3, name: s.title, exact: true })).toBeVisible();
-        await expect(page.getByText(s.description)).toBeVisible();
+        for (const text of s.description ? [s.description] : (s.variants ?? []).map((v) => v.text)) {
+          await expect(page.getByText(text)).toBeVisible();
+        }
       }
     }
   });
@@ -608,7 +610,12 @@ test.describe("Minusta ja Ryhmille", () => {
     await clickNavLink(page, isMobile, "Ryhmille");
     await expect(page).toHaveURL(/\/ryhmille\/$/);
     await expect(page.getByRole("heading", { level: 1, name: "Yrityksille ja ryhmille" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Pyydä tarjous" })).toHaveAttribute("href", /^mailto:/);
+    await expect(page.getByRole("link", { name: "Pyydä tarjous", exact: true })).toHaveAttribute("href", /^mailto:/);
+    // Paketit kortteina, jokaisella oma tarjouspyyntö paketin nimellä
+    for (const name of ["Kokouspäivän Reset", "Tahkon Aistipolku", "Työhyvinvointistartti", "Skumppajooga"]) {
+      await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
+    }
+    await expect(page.locator("#skumppajooga").getByRole("link", { name: /Kysy tarjous/ })).toHaveAttribute("href", /Skumppajooga/);
   });
 });
 
