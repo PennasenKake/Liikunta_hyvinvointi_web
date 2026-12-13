@@ -1,6 +1,6 @@
 // calendar.test.ts: kalenterin apufunktioiden yksikkötestit (Vitest, npm test).
 import { describe, expect, it } from "vitest";
-import { filterUpcoming, formProvider, googleCalendarUrl, cancelHref, serviceHref, signupHref, signupLabel, toIcs, type CalendarEvent } from "./calendar";
+import { filterUpcoming, groupByWeek, isoWeek, formProvider, googleCalendarUrl, cancelHref, serviceHref, signupHref, signupLabel, toIcs, type CalendarEvent } from "./calendar";
 
 const e: CalendarEvent = {
   id: "t1",
@@ -70,5 +70,41 @@ describe("linkit", () => {
     expect(serviceHref("vesijumppa")).toBe("/liikunta/#vesijumppa");
     expect(serviceHref("Personal Training")).toBe("/valmennus/#personal-training");
     expect(serviceHref("Tuntematon tunti")).toBeNull();
+  });
+});
+
+describe("viikkoryhmittely", () => {
+  const ev = (start: string): CalendarEvent => ({ id: start, title: "HIIT", start, end: start, location: "", description: "" });
+
+  it("ISO-viikot: vuodenvaihde ja tavallinen viikko", () => {
+    expect(isoWeek("2026-12-14")).toBe(51);
+    expect(isoWeek("2026-12-31")).toBe(53); // 2026 on 53 viikon vuosi
+    expect(isoWeek("2027-01-04")).toBe(1);
+  });
+
+  it("ryhmittelee kuluvasta viikosta alkaen, säilyttää välissä olevan tyhjän viikon ja karsii lopun tyhjät", () => {
+    const now = Date.parse("2026-12-16T10:00:00+02:00"); // keskiviikko, viikko 51
+    const groups = groupByWeek(
+      [ev("2026-12-17T18:00:00+02:00"), ev("2026-12-30T18:00:00+02:00"), ev("2027-01-02T10:00:00+02:00")],
+      now,
+    );
+    expect(groups.map((g) => g.week)).toEqual([51, 52, 53]);
+    expect(groups.map((g) => g.offset)).toEqual([0, 1, 2]);
+    expect(groups.map((g) => g.events.length)).toEqual([1, 0, 2]);
+    expect(groups[0].range).toBe("14.–20.12.");
+    expect(groups[2].range).toBe("28.12.–3.1.");
+  });
+
+  it("kuluva viikko jää pois, jos sillä ei ole enää tunteja (esim. sunnuntaina)", () => {
+    const now = Date.parse("2026-12-13T12:00:00+02:00"); // su, viikko 50
+    const groups = groupByWeek([ev("2026-12-15T18:00:00+02:00")], now);
+    expect(groups.map((g) => [g.week, g.offset])).toEqual([[51, 1]]);
+  });
+
+  it("myöhäisilta Helsingin aikaa: sunnuntai klo 23.30 kuuluu vielä samaan viikkoon", () => {
+    const now = Date.parse("2026-12-20T21:00:00Z"); // su 20.12. klo 23.00 Helsingissä
+    const groups = groupByWeek([ev("2026-12-20T23:30:00+02:00")], now);
+    expect(groups[0].week).toBe(51);
+    expect(groups[0].events).toHaveLength(1);
   });
 });
