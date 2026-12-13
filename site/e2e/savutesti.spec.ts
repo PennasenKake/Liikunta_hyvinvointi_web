@@ -614,9 +614,13 @@ test.describe("Minusta ja Ryhmille", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Yrityksille ja ryhmille" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Pyydä tarjous", exact: true })).toHaveAttribute("href", /^mailto:/);
     // Paketit kortteina, jokaisella oma tarjouspyyntö paketin nimellä
-    for (const name of ["Kokouspäivän Reset", "Tahkon Aistipolku", "Työhyvinvointistartti", "Skumppajooga"]) {
+    for (const name of ["Kokouspäivän Reset", "Tahkon Aistipolku", "Työhyvinvointistartti"]) {
       await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
     }
+    await expect(page.locator("#tahkon-aistipolku").getByRole("link", { name: /Pyydä tarjous/ })).toHaveAttribute("href", /Tahkon%20Aistipolku/);
+    // Skumppajooga on Hyvinvointi-sivulla, Ryhmille-sivulta linkki sinne
+    await page.getByRole("link", { name: "Katso Skumppajooga" }).click();
+    await expect(page).toHaveURL(/\/hyvinvointi\/#skumppajooga$/);
     await expect(page.locator("#skumppajooga").getByRole("link", { name: /Kysy tarjous/ })).toHaveAttribute("href", /Skumppajooga/);
   });
 });

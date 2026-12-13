@@ -172,6 +172,12 @@ export const serviceCategories: ServiceCategory[] = [
         icon: "stretch", booking: "ryhma",
         suitsFor: "Palautumista, parempaa liikkuvuutta ja kehon hyvinvointia kaipaaville",
       },
+      {
+        // Tilataan porukalle (polttarit, tyhy-päivät, illanvietot): ei kalenterissa, vaan tarjouspyyntö
+        title: "Skumppajooga",
+        description: "Skumppajooga yhdistää rennon liikunnan ja kuplivan juhlatunnelman. Tunnilla tehdään helppoja, lempeitä joogaliikkeitä samalla, kun nautitaan lasillinen raikasta kuohuvaa. Laji ei vaadi lainkaan aiempaa joogataustaa, sillä tärkeintä on hauskanpito, yhdessäolo ja nauru. Skumppajooga on todella suosittu ohjelmanumero polttareihin, tyhy-päiviin ja ystäväporukoiden illanviettoihin, tuoden ripauksen arjen luksusta, rentoutta ja iloa perinteiseen kehonhuoltoon.",
+        icon: "glass", booking: "tarjous",
+      },
     ],
   },
   {

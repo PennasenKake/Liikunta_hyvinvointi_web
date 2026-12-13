@@ -60,7 +60,7 @@ export const routes: Route[] = [
     path: "/ryhmille/",
     title: "Hyvinvointia yrityksille ja ryhmille",
     description:
-      "Kokouspäivän Reset, Tahkon Aistipolku, työhyvinvointistartti ja skumppajooga yrityksille, yhdistyksille ja porukoille Pohjois-Savossa. Pyydä tarjous.",
+      "Kokouspäivän Reset, Tahkon Aistipolku ja työhyvinvointistartti yrityksille, yhdistyksille ja porukoille Tahkolla ja Pohjois-Savossa. Pyydä tarjous.",
     Page: GroupsPage,
   },
   {

@@ -65,11 +65,4 @@ export const groupPackages: GroupPackage[] = [
     ],
     price: "alkaen 320 €",
   },
-  {
-    id: "skumppajooga",
-    title: "Skumppajooga",
-    icon: "glass",
-    intro:
-      "Skumppajooga yhdistää rennon liikunnan ja kuplivan juhlatunnelman. Tunnilla tehdään helppoja, lempeitä joogaliikkeitä samalla, kun nautitaan lasillinen raikasta kuohuvaa. Laji ei vaadi lainkaan aiempaa joogataustaa, sillä tärkeintä on hauskanpito, yhdessäolo ja nauru. Skumppajooga on todella suosittu ohjelmanumero polttareihin, tyhy-päiviin ja ystäväporukoiden illanviettoihin, tuoden ripauksen arjen luksusta, rentoutta ja iloa perinteiseen kehonhuoltoon.",
-  },
 ];

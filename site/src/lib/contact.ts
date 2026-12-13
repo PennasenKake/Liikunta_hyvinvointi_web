@@ -29,6 +29,14 @@ export const lectureHref = mailtoHref(
   "Hei Amanda,\n\nkiinnostaisi hyvinvointiluento.\n\nAihe tai toive:\nOrganisaatio tai ryhmä:\nOsallistujia noin:\nToivottu ajankohta ja paikka:\n\nNimi:\nPuhelin:\n",
 );
 
+// Tarjouspyyntö yhdestä palvelusta (esim. Skumppajooga): aiheessa palvelun nimi
+export function serviceQuoteHref(service: string) {
+  return mailtoHref(
+    `Tarjouspyyntö: ${service}`,
+    `Hei Amanda,\n\nkiinnostaisi ${service}.\n\nTilaisuus (esim. polttarit, tyhy-päivä):\nOsallistujia noin:\nToivottu ajankohta ja paikka:\nLisätietoja:\n\nNimi:\nPuhelin:\n`,
+  );
+}
+
 // Tarjouspyyntö (hinnasto): yritykset, ryhmät ja yksityistunnit
 export const quoteHref = mailtoHref(
   "Tarjouspyyntö",
