@@ -23,7 +23,7 @@ import ServiceIcon from "@/components/ui/ServiceIcon";
 import TahkoLine from "@/components/ui/TahkoLine";
 import { categoryStyles } from "@/components/sections/Services";
 import { filterUpcoming, formatShort, getUpcomingEvents, type CalendarEvent } from "@/lib/calendar";
-import { bookingHref, contactHref, lectureHref, quoteHref } from "@/lib/contact";
+import { bookingHref, contactHref, lectureHref, quoteHref, serviceQuoteHref } from "@/lib/contact";
 import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 import { site } from "@/lib/site";
 import {
@@ -106,8 +106,13 @@ function ServiceCard({ s, iconTone, next }: { s: Service; iconTone: string; next
       <div className="mt-auto pt-5">
         <div className="border-t border-line pt-4 text-[15px]">
           {s.booking === "tarjous" ? (
-            <a href={lectureHref} className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">
-              Pyydä tarjous <span aria-hidden="true" className="ml-1">→</span>
+            // Luennoilla oma viestipohja, muilla (esim. Skumppajooga) palvelun nimi aiheessa
+            <a
+              href={s.title === "Hyvinvointiluennot" ? lectureHref : serviceQuoteHref(s.title)}
+              className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              {s.title === "Hyvinvointiluennot" ? "Pyydä tarjous" : "Kysy tarjous"} <span aria-hidden="true" className="ml-1">→</span>
+              <span className="sr-only">: {s.title}</span>
             </a>
           ) : s.booking === "yksilo" ? (
             <a href={bookingHref} className="inline-flex min-h-11 items-center font-semibold text-accent underline-offset-4 hover:underline">

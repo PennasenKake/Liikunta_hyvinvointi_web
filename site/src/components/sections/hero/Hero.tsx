@@ -54,8 +54,10 @@ export default function Hero() {
       aria-labelledby="hero-otsikko"
       className={`relative flex flex-col overflow-hidden bg-surface lg:min-h-[calc(100svh-6.5rem)] lg:justify-center short:min-h-0 ${paused ? "hero-paused" : ""}`}
     >
-      {/* Tausta. Mobiilissa kaista ylhäällä (h-64), työpöydällä koko osion takana. */}
-      <div aria-hidden="true" className="relative h-64 overflow-hidden sm:h-80 lg:absolute lg:inset-0 lg:h-auto short:hidden">
+      {/* Tausta. Mobiilissa kaista ylhäällä (h-64). Työpöydällä kuva alkaa 30 % kohdalta: kuva-alue on
+          vähemmän leveä, joten pystykuvista näkyy enemmän ja kuvaa suurennetaan vähemmän. Tekstin takana
+          on tasainen tausta, ja häivytys sulauttaa kuvan siihen. */}
+      <div aria-hidden="true" className="relative h-64 overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:left-[30%] lg:right-0 lg:h-auto short:hidden">
         {video ? (
           // muted + playsInline: ehto automaattiselle toistolle puhelimissa. preload="metadata":
           // videota ei ladata kokonaan ennen kuin sitä toistetaan.
@@ -75,18 +77,20 @@ export default function Hero() {
         ) : (
           <HeroSlides
             slides={[
-              // Viisi eri paikkaa: sali, uimahalli, ulkona, rentoutus ja allas (tarkkuus vähintään 1200 px)
-              { photo: photos.joogasali, position: "object-[50%_62%]" },
-              { photo: photos.vesijumppaPainot, position: "object-[50%_60%]" },
+              // Järjestys Amandan toiveen mukaan (13.12.2026): äänimaljat Tahko-seinän edessä, uimahalli,
+              // ulkotreeni välissä, vesijumppa ja sali. HUOM: kaksi ensimmäistä ovat 480 px leveitä,
+              // joten ne näkyvät suurella näytöllä pehmeinä. Korvaa isommilla alkuperäisillä samalla nimellä.
+              { photo: photos.aanimaljatMaisemaseina, position: "object-[50%_40%]" },
+              { photo: photos.uimahalli, position: "object-[50%_55%]" },
               { photo: photos.ulkotreeni, position: "object-[50%_60%]" },
-              { photo: photos.aanimaljatMatto, position: "object-[50%_65%]" },
-              { photo: photos.allasPainot, position: "object-[50%_50%]" },
+              { photo: photos.vesijumppaPainot, position: "object-[50%_60%]" },
+              { photo: photos.joogasali, position: "object-[50%_62%]" },
             ]}
           />
         )}
-        {/* Häivytys: mobiilissa kuvan alareuna sulautuu taustaan, työpöydällä vasen puoli
-            (teksti) on lähes läpinäkymätön ja oikea puoli näyttää kuvan sellaisenaan. */}
-        <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-surface lg:bg-[linear-gradient(90deg,rgba(251,250,254,0.97)_0%,rgba(251,250,254,0.93)_34%,rgba(251,250,254,0.55)_52%,rgba(251,250,254,0)_70%)]" />
+        {/* Häivytys: mobiilissa kuvan alareuna sulautuu taustaan, työpöydällä kuvan vasen reuna
+            sulautuu tekstin taustaan tasaisesti ja oikea puoli näyttää kuvan sellaisenaan. */}
+        <div className="absolute inset-0 bg-linear-to-b from-transparent from-55% to-surface lg:bg-[linear-gradient(90deg,rgba(251,250,254,1)_0%,rgba(251,250,254,0.85)_14%,rgba(251,250,254,0.35)_32%,rgba(251,250,254,0)_48%)]" />
       </div>
 
       {/* Sisältö. pb-24: pikalinkkikortit nousevat osion alareunan päälle (QuickLinks -mt-16). */}

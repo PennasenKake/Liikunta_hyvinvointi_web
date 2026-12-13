@@ -1,7 +1,7 @@
 // ryhmille.tsx: Ryhmille-sivu (/ryhmille/) yrityksille, yhdistyksille ja porukoille.
 // 1. Yläosa johdantoineen ja tarjouspyyntö. 2. Paketit kortteina (lib/groups.ts): Kokouspäivän Reset,
-// Tahkon Aistipolku, Työhyvinvointistartti ja Skumppajooga. Jokaisella kortilla on oma
-// tarjouspyyntö, jonka aiheessa on paketin nimi.
+// Tahkon Aistipolku ja Työhyvinvointistartti. Jokaisella kortilla on oma tarjouspyyntö, jonka
+// aiheessa on paketin nimi. Skumppajooga on Hyvinvointi-sivulla, ja siihen on linkki pakettien alla.
 //
 // Ilme samaa perhettä kuin palvelusivut (pages/palvelusivu.tsx): murupolku, kursiivi yläotsikko,
 // iso otsikko, kuva lootusmandalan päällä ja vuoristosiluetti osion vaihtuessa.
@@ -97,6 +97,13 @@ export default function GroupsPage() {
               <PackageCard key={g.id} g={g} />
             ))}
           </ul>
+          {/* Skumppajooga on kehonhuoltoa (Hyvinvointi), mutta tilataan usein porukalle */}
+          <p className="mt-8 text-[17px] text-ink-soft">
+            Ohjelmaa polttareihin tai illanviettoon?{" "}
+            <Link href="/hyvinvointi/#skumppajooga" className="font-semibold text-accent underline-offset-4 hover:underline">
+              Katso Skumppajooga
+            </Link>
+          </p>
         </section>
       </div>
     </main>
@@ -113,7 +120,7 @@ function packageHref(g: GroupPackage) {
 
 function PackageCard({ g }: { g: GroupPackage }) {
   return (
-    // scroll-mt: ankkurilinkki (/ryhmille/#skumppajooga) jättää tilaa yläpalkille; target korostaa kortin
+    // scroll-mt: ankkurilinkki (/ryhmille/#tahkon-aistipolku) jättää tilaa yläpalkille; target korostaa kortin
     <li
       id={g.id}
       data-reveal
