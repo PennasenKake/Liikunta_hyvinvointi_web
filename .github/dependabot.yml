@@ -13,6 +13,13 @@ updates:
     groups:
       pienet-paivitykset:
         update-types: [minor, patch]
+    # Isot versiohypyt tehdään käsin: Preact 11 vaatii yhteensopivat preset-vite- ja
+    # render-to-string-versiot, ja @types/node seuraa käytettyä Nodea (22).
+    ignore:
+      - dependency-name: "preact"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]  
     open-pull-requests-limit: 5
 
   # Cloudflare-Worker ja julkaisutyökalu wrangler (cloudflare/package.json)

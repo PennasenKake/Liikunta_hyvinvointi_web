@@ -39,10 +39,10 @@ describe("plainText", () => {
 });
 
 describe("sampleEvents", () => {
-  it("tekee vain tulevia tunteja kahdelle viikolle, aikajärjestyksessä", () => {
+  it("tekee vain tulevia tunteja neljälle viikolle, aikajärjestyksessä", () => {
     const now = new Date("2026-11-10T12:00:00Z");
     const events = sampleEvents(now);
-    expect(events.length).toBe(10); // 5 tuntia viikossa × 2 viikkoa
+    expect(events.length).toBe(20); // 5 tuntia viikossa × 4 viikkoa
     for (const e of events) {
       expect(new Date(e.start).getTime()).toBeGreaterThan(now.getTime());
       expect(new Date(e.end).getTime()).toBeGreaterThan(new Date(e.start).getTime());

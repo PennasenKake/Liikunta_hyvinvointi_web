@@ -4,7 +4,6 @@
 //
 // Jokaisella osalla on oma sivunsa (path, esim. /liikunta/), ja etusivun Palvelut-osio näyttää
 // niistä kortit. Liikunnan tunnit on jaettu tasoihin (level): kevyemmät ja tehokkaammat.
-// TODO(Amanda): tarkista tasojako ja tekstit (docs/sisalto.md).
 //
 // Tekstit: Amandan materiaali 11.12.2026 (vain kirjoitusvirheet korjattu). Vesijumpan, keppijumpan,
 // tehotreenin ja personal trainingin tekstit ovat aiemmat. "Sopii:"-rivi näkyy vain, jos se on annettu.

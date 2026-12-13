@@ -338,7 +338,7 @@ test.describe("Kalenteri", () => {
     // Ilmoittautuminen Amandan Forms-lomakkeella uudessa välilehdessä
     const signup = first.getByRole("link", { name: /^Ilmoittaudu/ });
     // Esitäytetty linkki (site.signupFormPrefill): tunnin nimi ja aika lomakkeen tuntivalintaan
-    const title = (await first.locator("h3").textContent())!.trim();
+    const title = (await first.locator("h4").textContent())!.trim();
     if (site.signupFormPrefill) {
       const href = (await signup.getAttribute("href"))!;
       expect(href.startsWith(site.signupFormPrefill.split("{tunti}")[0])).toBe(true);
@@ -364,20 +364,25 @@ test.describe("Kalenteri", () => {
     await expect(cancel).toHaveAttribute("href", new RegExp(`^mailto:${site.email}\\?subject=Peruutus`));
   });
 
-  test("aluksi viisi lähintä tuntia, loput Näytä kaikki -painikkeella", async ({ page }) => {
+  test("tunnit viikoittain: kaksi viikkoa heti, Näytä seuraava viikko lisää yhden", async ({ page }) => {
     await page.goto("/#kalenteri");
-    const items = page.locator("#kalenteri ol > li");
-    const total = await items.count();
-    test.skip(total <= 5, "Kalenterissa on enintään viisi tuntia");
-    await expect(items.filter({ visible: true })).toHaveCount(5);
-    await page.getByRole("button", { name: `Näytä kaikki tunnit (${total})` }).click();
-    await expect(items.filter({ visible: true })).toHaveCount(total);
+    const weeks = page.locator("#kalenteri [data-week-index]");
+    const total = await weeks.count();
+    expect(total).toBeGreaterThan(0);
+    await expect(weeks.first().getByRole("heading", { level: 3 })).toHaveText(/^Viikko \d+/);
+    test.skip(total <= 2, "Kalenterissa on enintään kaksi viikkoa");
+    await expect(weeks.filter({ visible: true })).toHaveCount(2);
+    const more = page.getByRole("button", { name: /^Näytä viikko \d+/ });
+    await more.click();
+    await expect(weeks.filter({ visible: true })).toHaveCount(3);
+    if (total === 3) await expect(more).toBeHidden();
   });
 
-  test("jakolinkki piilossa olevaan tuntiin avaa koko listan", async ({ page }) => {
+  test("jakolinkki piilossa olevan viikon tuntiin avaa viikot ja vierittää", async ({ page }) => {
     await page.goto("/");
     const ids = await page.locator("#kalenteri ol > li").evaluateAll((els) => els.map((el) => el.id));
-    test.skip(ids.length <= 5, "Kalenterissa on enintään viisi tuntia");
+    const hidden = await page.locator("#kalenteri .cal-extra li").count();
+    test.skip(hidden === 0, "Kaikki tunnit ovat kahden ensimmäisen viikon aikana");
     await page.goto(`/#${ids.at(-1)}`);
     await expect(page.locator(`#${ids.at(-1)}`)).toBeInViewport();
   });

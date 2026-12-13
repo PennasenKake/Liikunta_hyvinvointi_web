@@ -48,6 +48,65 @@ export function getUpcomingEvents(limit = 8, now = new Date(calendar.fetchedAt).
   return filterUpcoming(calendar.events, now).slice(0, limit);
 }
 
+// --- Viikkoryhmittely (Tulevat tunnit -osio) ---
+
+export type WeekGroup = {
+  key: string;        // Esim. "vko-2026-51" (id:t ja React-avaimet)
+  week: number;       // ISO-viikkonumero, jota Suomessa käytetään
+  offset: number;     // 0 = kuluva viikko, 1 = ensi viikko jne.
+  range: string;      // Esim. "14.–20.12." tai "28.12.–3.1."
+  events: CalendarEvent[];
+};
+
+const DAY = 86_400_000;
+// Päivämäärä Helsingin ajassa muodossa "2026-12-14" (ei käyttäjän tai palvelimen aikavyöhykkeessä)
+const localYmd = (ms: number) => new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(new Date(ms));
+const ymdToUtc = (ymd: string) => Date.parse(`${ymd}T00:00:00Z`);
+
+// ISO-viikko: maanantai on viikon ensimmäinen päivä, ja viikko 1 sisältää vuoden ensimmäisen torstain
+export function isoWeek(ymd: string): number {
+  const d = new Date(ymdToUtc(ymd));
+  const dayNum = (d.getUTCDay() + 6) % 7; // ma = 0
+  d.setUTCDate(d.getUTCDate() - dayNum + 3); // saman viikon torstai
+  const firstThursday = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const firstDayNum = (firstThursday.getUTCDay() + 6) % 7;
+  firstThursday.setUTCDate(firstThursday.getUTCDate() - firstDayNum + 3);
+  return 1 + Math.round((d.getTime() - firstThursday.getTime()) / (7 * DAY));
+}
+
+// Tunnit viikoittain kuluvasta viikosta alkaen, enintään `weeks` viikkoa. Välissä olevat tyhjät
+// viikot jäävät listaan ("Ei tunteja"). Pois jäävät kuluva viikko, jos sillä ei ole enää tunteja
+// (esim. sunnuntaina), ja viimeisen tunnillisen viikon jälkeiset tyhjät viikot.
+export function groupByWeek(events: CalendarEvent[], now: number, weeks = 6): WeekGroup[] {
+  const today = ymdToUtc(localYmd(now));
+  const monday = today - ((new Date(today).getUTCDay() + 6) % 7) * DAY;
+  const dm = (ms: number) => {
+    const d = new Date(ms);
+    return { day: d.getUTCDate(), month: d.getUTCMonth() + 1 };
+  };
+  const groups: WeekGroup[] = [];
+  for (let w = 0; w < weeks; w++) {
+    const start = monday + w * 7 * DAY;
+    const end = start + 6 * DAY;
+    const a = dm(start);
+    const b = dm(end);
+    const startYmd = new Date(start).toISOString().slice(0, 10);
+    groups.push({
+      key: `vko-${new Date(start + 3 * DAY).getUTCFullYear()}-${isoWeek(startYmd)}`,
+      week: isoWeek(startYmd),
+      offset: w,
+      range: a.month === b.month ? `${a.day}.–${b.day}.${b.month}.` : `${a.day}.${a.month}.–${b.day}.${b.month}.`,
+      events: events.filter((e) => {
+        const t = ymdToUtc(localYmd(new Date(e.start).getTime()));
+        return t >= start && t <= end;
+      }),
+    });
+  }
+  while (groups.length > 0 && groups[groups.length - 1].events.length === 0) groups.pop();
+  if (groups.length > 0 && groups[0].events.length === 0) groups.shift();
+  return groups;
+}
+
 // Koko kalenterin tilaus: webcal:// avaa puhelimen ja tietokoneen kalenterisovelluksen suoraan
 export function subscribeLinks(): { webcal: string; google: string } | null {
   if (!calendar.subscribeUrl || !calendar.googleAddUrl) return null;

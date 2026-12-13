@@ -90,8 +90,8 @@ describe("lataus", () => {
   });
 
   it("uuden muodon linkistä (1drv.ms/x/c/…) ensin suora lataus henkilökohtaisesta OneDrivesta", () => {
-    const c = downloadCandidates("https://1drv.ms/x/c/a5681d984e6a9105/IQB6x1t_JRJ?e=VgPpTY");
-    expect(c[0]).toBe("https://my.microsoftpersonalcontent.com/personal/a5681d984e6a9105/_layouts/15/download.aspx?share=IQB6x1t_JRJ");
+    const c = downloadCandidates("https://1drv.ms/x/c/0123456789abcdef/IQB6x1t_JRJ?e=VgPpTY");
+    expect(c[0]).toBe("https://my.microsoftpersonalcontent.com/personal/0123456789abcdef/_layouts/15/download.aspx?share=IQB6x1t_JRJ");
     expect(c).toHaveLength(4);
   });
 

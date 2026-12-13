@@ -69,7 +69,8 @@ function helsinkiOffset(date) {
   return name === "GMT" ? "+00:00" : name.slice(3);
 }
 
-// Esimerkkitunnit: viikoittainen runko seuraaville 14 päivälle buildin päivästä alkaen,
+// Esimerkkitunnit: viikoittainen runko seuraaville 28 päivälle (neljä viikkoa, jotta viikkoryhmittely ja
+// "Näytä seuraava viikko" näkyvät) buildin päivästä alkaen,
 // jotta kalenterissa on aina tulevia tunteja kehityksessä ja testeissä.
 // Paikat ovat paikkamerkkejä ("[Paikka]"), kuten muukin Amandalta odotettava sisältö.
 const SAMPLE_WEEK = [
@@ -82,7 +83,7 @@ const SAMPLE_WEEK = [
 
 export function sampleEvents(now = new Date()) {
   const events = [];
-  for (let day = 1; day <= 14; day++) {
+  for (let day = 1; day <= 28; day++) {
     const date = new Date(now.getTime() + day * 86_400_000);
     // Päivä ja viikonpäivä Helsingin ajassa (ei build-palvelimen aikavyöhykkeessä)
     const ymd = new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(date); // "2026-11-11"

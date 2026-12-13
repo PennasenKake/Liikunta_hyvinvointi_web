@@ -12,7 +12,6 @@
 // 4. Kutsu yhteydenottoon (sininen kortti kuten alatunnisteessa) ja "Tutustu myös" -kortit.
 // Osiot liukuvat esiin vieritettäessä (data-reveal, App.tsx), ellei kävijä ole rajoittanut liikettä.
 //
-// TODO(Amanda): "Sopii"-tekstit ja valmennuksen vaiheet ovat luonnoksia (docs/sisalto.md).
 
 import { useEffect, useState } from "react";
 import ButtonLink from "@/components/ui/ButtonLink";
