@@ -48,7 +48,6 @@ export const photos = {
   joogasali: photo("joogasali.jpg", "Joogamatot ja -blokit valmiina salissa, ikkunasta näkyy mäntymetsä", 1200, 1600),
   ulkotreeni: photo("ulkotreeni-kentta.jpg", "Joogamatto, sekuntikello ja vesipullo ulkotreenissä tekonurmella", 1200, 1600),
   sekuntikello: photo("sekuntikello-kentta.jpg", "Sekuntikello kädessä urheilukentällä järven rannalla", 1286, 1286),
-  inbody: photo("inbody-mittaus.jpg", "InBody-kehonkoostumusmittari ja tulostettu mittausraportti", 480, 480),
   joogablokit: photo("joogablokit.jpg", "Vaaleanpunaisia ja mintunvihreitä joogablokkeja", 480, 480),
   aanimaljat: photo("aanimaljat.jpg", "Kolme äänimaljaa lampaantaljalla lootuskynttilöiden ja valojen keskellä", 1200, 1600),
   kahvakuulat: photo("kahvakuulat.jpg", "Kahvakuulat telineessä kuntosalilla", 291, 439),

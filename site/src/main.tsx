@@ -12,11 +12,11 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 
 // Fontit omina tiedostoina (@fontsource): ei pyyntöjä Googleen, Vite pakkaa ne buildiin.
 // Cormorant Garamond ei ole muuttuva fontti, joten käytetyt painot tuodaan erikseen.
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource/cormorant-garamond/600.css";
-import "@fontsource/cormorant-garamond/700.css";
-import "@fontsource/cormorant-garamond/500-italic.css"; // pienet yläotsikot ja heron kursiivi
-import "@fontsource/cormorant-garamond/600-italic.css";
+import "@fontsource/cormorant-garamond/latin-500.css"; // vain latinalaiset merkit (myös ä, ö, å, €, –)
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-700.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css"; // pienet yläotsikot ja heron kursiivi
+import "@fontsource/cormorant-garamond/latin-600-italic.css";
 import "@fontsource/caveat/latin-600.css"; // Minusta-osion käsialallekirjoitus (vain latinalaiset merkit)
 import "@fontsource-variable/jost"; // muuttuva fontti: kaikki painot yhdessä tiedostossa
 import "./index.css";
