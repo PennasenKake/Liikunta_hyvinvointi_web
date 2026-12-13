@@ -43,12 +43,13 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
   const [first, ...rest] = slides;
   return (
     <>
+      {/* sizes: työpöydällä kuva on oikean puolen paneelissa (noin puolet leveydestä), mobiilissa koko leveys */}
       <img
         ref={firstRef}
         className={`hero-kb ${first.position}`}
         src={first.photo.src}
         srcSet={first.photo.srcSet}
-        sizes="100vw"
+        sizes="(min-width: 1280px) 48vw, (min-width: 1024px) 42vw, 100vw"
         alt=""
         fetchPriority="high"
         decoding="async"
@@ -61,7 +62,7 @@ export default function HeroSlides({ slides }: { slides: Slide[] }) {
             style={{ animationDelay: `${delays[i]}s` }}
             src={s.photo.src}
             srcSet={s.photo.srcSet}
-            sizes="100vw"
+            sizes="(min-width: 1280px) 48vw, (min-width: 1024px) 42vw, 100vw"
             alt=""
             decoding="async"
           />
