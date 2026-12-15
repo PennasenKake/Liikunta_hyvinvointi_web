@@ -2,7 +2,7 @@
 # Osoite: https://pennasenkake.github.io/Liikunta_hyvinvointi_web/
 #
 # Käynnistyy jokaisesta pushista main-haaraan, käsin (Actions → Pages → Run workflow)
-# ja kerran tunnissa, jotta Amandan Google-kalenteriin lisäämät tunnit päivittyvät sivulle.
+# ja kerran yössä, jotta esimerkkitunnit siirtyvät päivän eteenpäin (testidata ei vanhene).
 # Huom: GitHub pysäyttää ajastetut ajot, jos repossa ei ole tapahtunut mitään 60 päivään.
 # Silloin ajastus käynnistetään uudelleen Actions-välilehdeltä (Enable workflow).
 # Build tehdään staattisena (npm run build:pages → site/scripts/build-pages.mjs), koska
@@ -18,7 +18,7 @@ on:
     branches: [main]
   workflow_dispatch: # Käsin käynnistys Actions-välilehdeltä
   schedule:
-    - cron: "17 * * * *" # Kerran tunnissa (ei tasalta, jolloin GitHubin jonot ovat pisimmät)
+    - cron: "17 2 * * *" # Kerran yössä (04.17 Suomen aikaa talvella; ei tasalta, jolloin GitHubin jonot ovat pisimmät)
 
 # Vähimmät oikeudet: koodin luku, Pages-julkaisu ja julkaisun tunnistautuminen (OIDC)
 permissions:
@@ -60,16 +60,12 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
       # Tuottaa site/dist/-kansion: esirenderöidyt sivut, kuvat, robots.txt (Disallow) ja .nojekyll
-      # Tunnit haetaan buildissa (scripts/fetch-calendar.mjs ja fetch-excel.mjs). Ilman salaisuuksia
-      # sivulla näkyvät esimerkkitunnit. Avain on vain tässä vaiheessa, ei sivuston koodissa.
+      # Testiversio käyttää AINA esimerkkitunteja (scripts/fetch-calendar.mjs: sampleEvents): kuusi viikkoa
+      # eteenpäin buildin päivästä, joten testidata ei vanhene. Tähän ei anneta Excel- tai kalenterisalaisuuksia,
+      # jotta Amandan oikeat tunnit eivät päädy testiversioon. Excelin lataus testataan erikseen
+      # (excel-testi.yml) ja oikeat tunnit näkyvät vain tuotannossa (tuotanto.yml).
       - name: Build GitHub Pagesia varten
         run: npm run build:pages
-        env:
-          # Tuntien lähde: Excel (SCHEDULE_EXCEL_URL) on etusijalla, muuten Google-kalenteri.
-          # Ilman kumpaakaan sivulla näkyvät esimerkkitunnit. Ohjeet: docs/excel-ja-forms.md, docs/kalenteri.md.
-          SCHEDULE_EXCEL_URL: ${{ secrets.SCHEDULE_EXCEL_URL }}
-          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
-          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
 
       - name: Julkaisupaketin tallennus
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

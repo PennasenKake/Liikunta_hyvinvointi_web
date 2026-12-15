@@ -39,16 +39,24 @@ describe("plainText", () => {
 });
 
 describe("sampleEvents", () => {
-  it("tekee vain tulevia tunteja neljälle viikolle, aikajärjestyksessä", () => {
+  it("tekee vain tulevia tunteja kuudelle viikolle, aikajärjestyksessä", () => {
     const now = new Date("2026-11-10T12:00:00Z");
     const events = sampleEvents(now);
-    expect(events.length).toBe(20); // 5 tuntia viikossa × 4 viikkoa
+    expect(events.length).toBe(42); // 7 tuntia viikossa × 6 viikkoa
+    expect(new Set(events.map((e) => e.id)).size).toBe(42); // tunnukset yksilöllisiä
     for (const e of events) {
       expect(new Date(e.start).getTime()).toBeGreaterThan(now.getTime());
       expect(new Date(e.end).getTime()).toBeGreaterThan(new Date(e.start).getTime());
     }
     const starts = events.map((e) => new Date(e.start).getTime());
     expect(starts).toEqual([...starts].sort((a, b) => a - b));
+  });
+  it("sisältää Täynnä-tunteja ja pitkän lisätiedon, kuten oikea Excel", () => {
+    const events = sampleEvents(new Date("2026-11-10T12:00:00Z"));
+    const full = events.filter((e) => e.full);
+    expect(full.length).toBe(3); // Pilates joka toisella viikolla
+    expect(full.every((e) => e.title === "Pilates 12 €")).toBe(true);
+    expect(events.some((e) => e.description.length > 150)).toBe(true);
   });
   it("käyttää kesäaikaa (+03:00) kesällä", () => {
     const e = sampleEvents(new Date("2026-06-01T12:00:00Z"))[0];

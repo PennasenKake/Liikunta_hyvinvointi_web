@@ -2,10 +2,10 @@
 
 Tulevat tunnit voi hakea sivulle Amandan Excel-tiedostosta Google-kalenterin sijaan, ja ilmoittautuminen
 hoidetaan lomakkeella (Microsoft tai Google Forms, tunti esitäytettynä). Tämä ohje kertoo, miten koko ketju **testataan ensin Eeron omilla
-tunnuksilla** GitHub Pages -testiversiossa ja vasta sitten otetaan käyttöön Amandan tiedostoilla.
+tunnuksilla** (Excel-testi ja oma kone) ja vasta sitten otetaan käyttöön Amandan tiedostoilla.
 
 ```
-Excel (OneDrive, katselulinkki) ──► GitHub Actions: build kerran tunnissa ──► sivun Tulevat tunnit
+Excel (OneDrive, katselulinkki) ──► GitHub Actions: tuotanto 15 min välein ──► sivun Tulevat tunnit
                                     scripts/fetch-excel.mjs                         │
                                                                    Ilmoittaudu ─────┘
                                                                         ▼
@@ -73,7 +73,9 @@ Jos tuotannossa käytetään Google Formsia, tietosuojaseloste ja evästesivu p�
 
 ## Vaihe 3: latauksen testi (ei julkaise mitään)
 
-**Actions → Excel-testi → Run workflow** (valitse haara). Lokissa pitää näkyä:
+**Actions → Excel-testi → Run workflow**, lähde **testi** (oma testi-Excel) tai **tuotanto** (Amandan Excel,
+ympäristön `tuotanto` salaisuus; kun ympäristö sallii vain tuotanto-haaran, valitse *Use workflow from: tuotanto*).
+Lokissa pitää näkyä:
 
 ```
 Excel ladattu tavalla 1/3 (12 kt)
@@ -95,11 +97,23 @@ cd site
 $env:SCHEDULE_EXCEL_FILE="e2e/fixtures/tunnit-testi.xlsx"; node scripts/fetch-excel.mjs
 ```
 
-## Vaihe 4: demo testiversiossa
+## Vaihe 4: Excelin tunnit sivulla omalla koneella
 
-**Actions → Pages → Run workflow** (valitse testihaara). Testiversio rakennetaan sinun Excelistäsi ja
-julkaistaan osoitteeseen pennasenkake.github.io/Liikunta_hyvinvointi_web (piilossa hakukoneilta).
-Sen jälkeen ajastus päivittää sivun kerran tunnissa.
+Testiversio (GitHub Pages, `main`) käyttää **aina esimerkkitunteja** (`sampleEvents` tiedostossa
+`site/scripts/fetch-calendar.mjs`): seitsemän tuntia viikossa kuudeksi viikoksi eteenpäin, mukana Täynnä-tunteja
+ja pitkä lisätieto kuten Amandan Excelissä. Data lasketaan joka buildissa uudelleen, joten se ei vanhene,
+eikä Amandan oikeita tunteja päädy testiversioon.
+
+Excelin tunnit sivulla tarkistetaan omalla koneella ilman latausta:
+
+```powershell
+cd site
+$env:SCHEDULE_EXCEL_FILE="e2e/fixtures/tunnit-testi.xlsx"; npm run build; npm run preview
+Remove-Item Env:SCHEDULE_EXCEL_FILE
+```
+
+Amandan oikean tiedoston voi tarkistaa samoin: lataa se OneDrivesta (Tiedosto → Tallenna nimellä → Lataa kopio)
+kansion ulkopuolelle, esim. `C:\temp\tunnit.xlsx`, äläkä lisää sitä repoon.
 
 ## Vaihe 5: hyväksymistestit
 
@@ -108,16 +122,16 @@ Tee jokainen kohta ja merkitse tulos. Tuotantoon siirrytään vasta, kun kaikki 
 | # | Testi | Miten | Hyväksytty kun | ✓ |
 |---|---|---|---|---|
 | 1 | Lataus | Excel-testi (vaihe 3) | 6 tuntia, rivi 8 hylätty, Täynnä merkitty | |
-| 2 | Tunnit sivulla | Avaa testiversio | 5 tuntia näkyy, *Näytä kaikki tunnit (6)*, peruttu ei näy | |
-| 3 | Muutos näkyy | Muuta Excelissä tunnin kellonaika, aja Pages | Uusi aika sivulla (ajastettuna viimeistään tunnin päästä) | |
+| 2 | Tunnit sivulla | Vaihe 4, avaa esikatselu | Tulevat tunnit viikoittain, peruttu ei näy | |
+| 3 | Muutos näkyy | Muuta Excelissä tunnin kellonaika (tuotannossa) | Uusi aika sivulla viimeistään 20 min päästä | |
 | 4 | Täynnä | Kirjoita *Täynnä* yhden tunnin Tila-sarakkeeseen | Painike harmaa "Täynnä", ei heron Seuraava tunti -nostossa | |
 | 5 | Virheellinen rivi | Kirjoita päiväksi "huomenna" | Rivi puuttuu sivulta, lokissa syy, build vihreä | |
-| 6 | Rikki linkki | Vaihda salaisuuteen väärä linkki, aja Pages | Punainen rasti, sivulla edelleen edellinen versio | |
+| 6 | Rikki linkki | Vaihda testisalaisuuteen väärä linkki, aja Excel-testi | Punainen rasti, selkeä virhe lokissa | |
 | 7 | Ilmoittautuminen puhelimella | iPhone (Safari) ja Android (Chrome), ilman Microsoft-kirjautumista | Lomake aukeaa uuteen välilehteen ja vastaus lähtee | |
 | 8 | Esitäytetty tunti | Paina tunnin Ilmoittaudu (jos `signupFormPrefill` käytössä) | Oikea tunti valmiiksi valittuna | |
 | 9 | Ilmoitus | Lähetä testi-ilmoittautuminen | Sähköposti-ilmoitus tulee | |
 | 10 | Yksityisyys | Avaa Formsin linkki kirjautumatta, avaa Excelin linkki | Vastauksia ei näe. Excelissä ei ole nimiä | |
-| 11 | Salaisuus | Katso Pages-ajon loki ja sivun lähdekoodi | Excel-linkkiä ei näy kummassakaan | |
+| 11 | Salaisuus | Katso Excel-testin ja Tuotanto-ajon loki sekä sivun lähdekoodi | Excel-linkkiä ei näy missään | |
 | 12 | Saavutettavuus | `npm run test:e2e` | Kaikki testit vihreinä (axe mukana) | |
 
 Kohta 6: palauta oikea linkki heti testin jälkeen.
@@ -125,12 +139,17 @@ Kohta 6: palauta oikea linkki heti testin jälkeen.
 ## Vaihe 6: käyttöönotto Amandan tiedostoilla
 
 1. Amanda lataa `docs/pohjat/tunnit-pohja.xlsx`-pohjan OneDriveensa, täyttää tunnit ja jakaa sen
-   *Kuka tahansa, voi tarkastella* -linkillä. Formsiin samat asetukset kuin vaiheessa 1.
-2. Vaihda `SCHEDULE_EXCEL_URL`-salaisuus Amandan linkkiin ja `site.ts`:ään Amandan Forms-linkit.
-3. Aja Excel-testi ja hyväksymistestit 1–4, 7 ja 9–11 uudelleen.
-4. Tuotannossa (Cloudflare) sama salaisuus myös julkaisuautomaation asetuksiin.
+   *Kuka tahansa, **voi tarkastella*** -linkillä. Formsiin samat asetukset kuin vaiheessa 1.
+2. **Tarkista linkki ennen kuin tallennat sen:** avaa se yksityisessä selainikkunassa. Oikeassa yläkulmassa
+   kynäkuvakkeen valikossa ei saa olla vaihtoehtoa *Muokkaus*. Jos on, linkki antaa kenelle tahansa
+   muokkausoikeuden: silloin kuka tahansa linkin saanut voisi muuttaa sivun tunteja. Amanda tekee uuden linkin
+   (Jaa → Linkkiasetukset → *Voi tarkastella*) ja poistaa vanhan (Jaa → Hallitse käyttöoikeuksia → linkin roskakori).
+3. Amandan linkki **ympäristön `tuotanto` salaisuudeksi** `SCHEDULE_EXCEL_URL` (Settings → Environments → tuotanto →
+   Environment secrets), ei repon salaisuudeksi. Repon `SCHEDULE_EXCEL_URL` pysyy Eeron testi-Excelinä.
+   `site.ts`:ään Amandan Forms-linkit.
+4. Aja Excel-testi lähteellä **tuotanto** ja hyväksymistestit 7 ja 9–11.
    `JULKAISU=1 npm run build` pysähtyy, jos tunnit ovat vielä esimerkkitunteja.
-5. Poista tai arkistoi omat testitiedostosi OneDrivesta ja Formsista.
+5. Poista tai arkistoi omat testitiedostosi OneDrivesta ja Formsista, kun tuotanto toimii.
 
 ## Testatut lomakemuutokset (Google Forms, 20.11.2026)
 
@@ -150,8 +169,8 @@ Kohta 6: palauta oikea linkki heti testin jälkeen.
 - Lomakkeeseen ei kosketa, kun tunteja muutetaan (Tunti-kysymys on lyhyt vastaus).
   **Älä poista Tunti-kysymystä äläkä tee lomakkeesta uutta**: silloin sivun linkki pitää päivittää.
 - Forms ei rajoita paikkamäärää itse: kun tunti täyttyy, merkitse Exceliin *Täynnä*.
-- Muutokset näkyvät sivulla seuraavassa päivityksessä (tuotannossa 15 minuutin välein, testiversiossa
-  GitHubin ajastus, joka voi viivästyä tunteja; käsin: Actions → Pages → Run workflow).
+- Muutokset näkyvät tahkonamanda.fi:ssä 15 minuutin sisällä, tai heti Päivitä nyt -kirjanmerkillä.
+  Testiversio ei näytä Amandan tunteja (siinä on esimerkkitunnit).
 - Ohje on myös Excel-pohjan välilehdellä *Ohje*.
 
 ## Varasuunnitelma, jos OneDrive-lataus ei toimi

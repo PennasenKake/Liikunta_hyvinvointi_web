@@ -1,15 +1,25 @@
 # excel-testi.yml: tarkistaa Excel-tuntilistan latauksen ja luvun ilman julkaisua.
-# Käynnistys: push testi/-haaraan (automaattinen) tai Actions → Excel-testi → Run workflow,
-# kun tiedosto on main-haarassa.
+# Käynnistys: Actions → Excel-testi → Run workflow, tai push testi/-haaraan (automaattinen, testi-Excel).
 #
-# Mitä tekee: lataa SCHEDULE_EXCEL_URL-salaisuuden osoittaman OneDrive-tiedoston, lukee sen
-# ja tulostaa lokiin tulevat tunnit sekä hylätyt rivit syineen. Ei rakenna eikä julkaise mitään.
-# Linkkiä ei tulosteta lokiin. Ohje: docs/excel-ja-forms.md.
+# Kaksi lähdettä (valinta "lahde"):
+#   testi     = repon salaisuus SCHEDULE_EXCEL_URL (Eeron testi-Excel). Toimii mistä haarasta tahansa.
+#   tuotanto  = ympäristön "tuotanto" salaisuus SCHEDULE_EXCEL_URL (Amandan Excel). Valitse
+#               "Use workflow from: tuotanto", kun ympäristö sallii vain tuotanto-haaran (docs/tuotanto.md).
+#               Ennen haararajausta toimii myös mainista.
+#
+# Mitä tekee: lataa Excelin, lukee sen ja tulostaa lokiin tulevat tunnit sekä hylätyt rivit syineen.
+# Ei rakenna eikä julkaise mitään. Linkkiä ei tulosteta lokiin. Ohje: docs/excel-ja-forms.md.
 
 name: Excel-testi
 
 on:
   workflow_dispatch:
+    inputs:
+      lahde:
+        description: Kumpi Excel testataan
+        type: choice
+        options: [testi, tuotanto]
+        default: testi
   # GitHub näyttää Run workflow -painikkeen vain työnkuluille, jotka ovat oletushaarassa (main).
   # Siksi testi ajetaan myös automaattisesti jokaisesta pushista testihaaroihin (testi/...).
   push:
@@ -18,10 +28,17 @@ on:
 permissions:
   contents: read
 
+run-name: Excel-testi (${{ inputs.lahde || 'testi' }})
+
 jobs:
   excel:
-    name: Excel-tiedoston lataus ja tarkistus
+    name: Excel-tiedoston lataus ja tarkistus (${{ inputs.lahde || 'testi' }})
     runs-on: ubuntu-latest
+    # tuotanto: ympäristön salaisuus (Amandan Excel). deployment: false = ei merkintää julkaisuhistoriaan.
+    # testi: ympäristö "testi-excel" ilman sääntöjä tai salaisuuksia, jolloin käytetään repon salaisuutta.
+    environment:
+      name: ${{ inputs.lahde == 'tuotanto' && 'tuotanto' || 'testi-excel' }}
+      deployment: false
     timeout-minutes: 5
     defaults:
       run:
@@ -47,7 +64,7 @@ jobs:
           SCHEDULE_EXCEL_URL: ${{ secrets.SCHEDULE_EXCEL_URL }}
         run: |
           if [ -z "$SCHEDULE_EXCEL_URL" ]; then
-            echo "::error::Salaisuus SCHEDULE_EXCEL_URL puuttuu (Settings → Secrets and variables → Actions)"
+            echo "::error::Salaisuus SCHEDULE_EXCEL_URL puuttuu. Testi: Settings → Secrets and variables → Actions. Tuotanto: Settings → Environments → tuotanto"
             exit 1
           fi
 

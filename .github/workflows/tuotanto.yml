@@ -1,7 +1,11 @@
 # tuotanto.yml: tuotantosivuston julkaisu Cloudflare Workersiin (tahkonamanda.fi).
 #
+# Haarat: main = testiversio (GitHub Pages, pages.yml), tuotanto = tahkonamanda.fi (tämä työnkulku).
+# Koodin ja tekstien muutokset tehdään mainiin, tarkistetaan testiversiosta ja viedään tuotantoon
+# PR:llä main → tuotanto. Amandan Excelin muutokset tulevat tuotantoon ajastimella ilman PR:ää.
+#
 # Käynnistyy:
-#   - jokaisesta pushista main-haaraan (uusi koodi tai sisältö)
+#   - jokaisesta pushista tuotanto-haaraan (PR:n yhdistäminen main → tuotanto)
 #   - Cloudflaren ajastimesta 15 minuutin välein (cloudflare/src/index.js, workflow_dispatch)
 #   - Amandan Päivitä nyt -sivulta (sama Worker)
 #   - käsin: Actions → Tuotanto → Run workflow (pakota = julkaise, vaikka mikään ei muuttunut)
@@ -17,7 +21,7 @@ name: Tuotanto
 
 on:
   push:
-    branches: [main]
+    branches: [tuotanto]
   workflow_dispatch:
     inputs:
       syy:
@@ -44,10 +48,11 @@ run-name: Tuotanto (${{ inputs.syy || github.event_name }})
 jobs:
   julkaisu:
     name: Tunnit, build ja julkaisu
-    if: vars.TUOTANTO_KAYTOSSA == 'true'
+    # Vain tuotanto-haarasta: käsin toisesta haarasta käynnistetty ajo ei julkaise
+    if: vars.TUOTANTO_KAYTOSSA == 'true' && github.ref == 'refs/heads/tuotanto'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Ympäristö "tuotanto": salaisuudet vain main-haaran ajoille (Settings → Environments)
+    # Ympäristö "tuotanto": salaisuudet vain tuotanto-haaran ajoille (Settings → Environments)
     environment:
       name: tuotanto
       url: ${{ vars.TUOTANTO_URL }}

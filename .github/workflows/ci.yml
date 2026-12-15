@@ -8,9 +8,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, tuotanto]
   pull_request:
-    branches: [main]
+    branches: [main, tuotanto] # PR main → tuotanto tarkistetaan ennen julkaisua
 
 # Vähimmät oikeudet: työnkulku vain lukee koodia, ei muuta repoa (tietoturva).
 # Toimintojen versiot on lukittu commit-tunnisteeseen (SHA): tagia voi siirtää, SHA:ta ei.

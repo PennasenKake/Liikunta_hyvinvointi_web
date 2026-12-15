@@ -8,7 +8,7 @@ Kävijä voi ilmoittautua tunnille, lisätä sen omaan kalenteriinsa (Google, Ap
 
 ## Miten se toimii
 
-1. GitHub Actions rakentaa sivuston kerran tunnissa (`.github/workflows/pages.yml`, `schedule`).
+1. GitHub Actions rakentaa tuotantosivuston 15 minuutin välein (`.github/workflows/tuotanto.yml`). Salaisuudet ympäristöön `tuotanto` (testiversio käyttää esimerkkitunteja).
 2. Buildin alussa `site/scripts/fetch-calendar.mjs` hakee seuraavien 60 päivän tunnit Google Calendar API:sta
    ja tallentaa ne tiedostoon `site/src/data/calendar.json` (ei versionhallinnassa).
 3. Tunnit renderöidään valmiiksi HTML:ksi, ja jokaiselle tunnille tehdään `.ics`-tiedosto (`dist/tunnit/<tunnus>.ics`).

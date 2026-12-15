@@ -69,25 +69,34 @@ function helsinkiOffset(date) {
   return name === "GMT" ? "+00:00" : name.slice(3);
 }
 
-// Esimerkkitunnit: viikoittainen runko seuraaville 28 päivälle (neljä viikkoa, jotta viikkoryhmittely ja
-// "Näytä seuraava viikko" näkyvät) buildin päivästä alkaen,
-// jotta kalenterissa on aina tulevia tunteja kehityksessä ja testeissä.
-// Paikat ovat paikkamerkkejä ("[Paikka]"), kuten muukin Amandalta odotettava sisältö.
+// Esimerkkitunnit (testiversio, kehitys ja testit): viikoittainen runko seuraaville 42 päivälle
+// buildin päivästä alkaen. Data ei vanhene, koska se lasketaan joka buildissa uudelleen.
+// Kuusi viikkoa = Calendar.tsx:n WEEKS_AHEAD, joten viikkoryhmittely ja "Näytä viikko" näkyvät.
+// Runko jäljittelee Amandan oikeaa Exceliä: hinta tunnin nimessä, pitkä lisätieto, Täynnä-tila.
+// Tuntemattomat paikat ovat paikkamerkkejä ("[Paikka]"), kuten muukin Amandalta odotettava sisältö.
+const SAMPLE_DAYS = 42;
+const SPA_INFO =
+  "Tunti järjestetään, mikäli osallistujia on väh. 4 edelliseen iltaan klo 18 mennessä. Mikäli tunti peruuntuu, " +
+  "ilmoitamme siitä. Pukuhuoneet ovat käytettävissä, etkä tarvitse paikalle muuta kuin itsesi – tule siis paikalle ja nauti!";
+// fullOn: "parillinen" = tunti on Täynnä joka toisella viikolla (testaa harmaan painikkeen)
 const SAMPLE_WEEK = [
-  { weekday: 2, time: "18:00", minutes: 45, title: "Vesijumppa", location: "[Paikka], Tahko" },
-  { weekday: 3, time: "17:30", minutes: 75, title: "Yin jooga", location: "[Paikka], Siilinjärvi" },
-  { weekday: 3, time: "19:00", minutes: 60, title: "Äänimaljarentoutus", location: "[Paikka], Siilinjärvi" },
-  { weekday: 4, time: "18:00", minutes: 45, title: "HIIT", location: "[Paikka], Kuopio" },
-  { weekday: 6, time: "10:00", minutes: 60, title: "Keppijumppa", location: "[Paikka], Rautavaara" },
+  { weekday: 1, time: "16:15", minutes: 45, title: "Pilates 12 €", location: "Tahko Spa, Keitaankatu 1", description: SPA_INFO, fullOn: "parillinen" },
+  { weekday: 2, time: "18:00", minutes: 45, title: "Vesijumppa", location: "Uimahalli, Tahko", description: "Oma pyyhe mukaan." },
+  { weekday: 3, time: "17:30", minutes: 75, title: "Yin jooga", location: "[Paikka], Siilinjärvi", description: "" },
+  { weekday: 4, time: "18:00", minutes: 45, title: "HIIT", location: "[Paikka], Kuopio", description: "" },
+  { weekday: 5, time: "10:00", minutes: 45, title: "Yin jooga + äänimaljarentoutus 12 €", location: "Tahko Spa, Keitaankatu 1", description: SPA_INFO },
+  { weekday: 6, time: "10:00", minutes: 60, title: "Keppijumppa", location: "[Paikka], Rautavaara", description: "" },
+  { weekday: 6, time: "11:50", minutes: 30, title: "Äänimaljarentoutus 5 €", location: "Poukama, Palonurmentie 646, Tahko", description: "Oma patja ja lämmintä vaatetta mukaan." },
 ];
 
 export function sampleEvents(now = new Date()) {
   const events = [];
-  for (let day = 1; day <= 28; day++) {
+  for (let day = 1; day <= SAMPLE_DAYS; day++) {
     const date = new Date(now.getTime() + day * 86_400_000);
     // Päivä ja viikonpäivä Helsingin ajassa (ei build-palvelimen aikavyöhykkeessä)
     const ymd = new Intl.DateTimeFormat("sv-SE", { timeZone: TZ }).format(date); // "2026-11-11"
     const weekday = new Date(`${ymd}T12:00:00Z`).getUTCDay();
+    const evenWeek = Math.floor((day - 1) / 7) % 2 === 1;
     for (const s of SAMPLE_WEEK.filter((w) => w.weekday === weekday)) {
       const offset = helsinkiOffset(date);
       const start = `${ymd}T${s.time}:00${offset}`;
@@ -100,7 +109,8 @@ export function sampleEvents(now = new Date()) {
         start,
         end: `${ymd}T${endLocal}:00${offset}`,
         location: s.location,
-        description: "",
+        description: s.description,
+        ...(s.fullOn === "parillinen" && evenWeek ? { full: true } : {}),
       });
     }
   }

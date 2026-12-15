@@ -329,7 +329,8 @@ test.describe("Kalenteri", () => {
     await page.goto("/#kalenteri");
     const items = page.locator("#kalenteri ol > li");
     expect(await items.count()).toBeGreaterThan(0);
-    const first = items.first();
+    // Ensimmäinen tunti, johon voi ilmoittautua (Täynnä-tunneilla ei ole ilmoittautumislinkkiä)
+    const first = items.filter({ has: page.getByRole("link", { name: /^Ilmoittaudu/ }) }).first();
 
     // Ei päättyneitä tunteja (selain suodattaa omalla kellollaan)
     const ends = await page.locator("#kalenteri time").evaluateAll((els) => els.map((el) => el.getAttribute("datetime")));
@@ -362,6 +363,13 @@ test.describe("Kalenteri", () => {
     // Peruutus: valmis sähköposti Amandalle, tunti ja aika aiheessa
     const cancel = first.getByRole("link", { name: /^Peru ilmoittautuminen/ });
     await expect(cancel).toHaveAttribute("href", new RegExp(`^mailto:${site.email}\\?subject=Peruutus`));
+  });
+
+  test("täysi tunti: Täynnä-merkintä, ei ilmoittautumislinkkiä", async ({ page }) => {
+    await page.goto("/#kalenteri");
+    const full = page.locator("#kalenteri ol > li").filter({ hasText: "Täynnä" });
+    test.skip((await full.count()) === 0, "Kalenterissa ei ole täysiä tunteja");
+    await expect(full.first().getByRole("link", { name: /^Ilmoittaudu/ })).toHaveCount(0);
   });
 
   test("tunnit viikoittain: kaksi viikkoa heti, Näytä seuraava viikko lisää yhden", async ({ page }) => {

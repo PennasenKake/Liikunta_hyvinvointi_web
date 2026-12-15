@@ -25,7 +25,8 @@
   // Julkiset asetukset. Salaisuudet (GITHUB_TOKEN, PAIVITYS_AVAIN): npx wrangler secret put
   "vars": {
     "GITHUB_REPO": "PennasenKake/Liikunta_hyvinvointi_web",
-    "GITHUB_REF": "main"
+    // Haara, josta ajastin ja Päivitä nyt käynnistävät julkaisun (docs/tuotanto.md: Haarat)
+    "GITHUB_REF": "tuotanto"
   },
 
   // Lokit näkyvät Cloudflaren hallintapaneelissa (Workers → tahkonamanda → Logs)
