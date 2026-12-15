@@ -82,7 +82,9 @@ käynnistää 15 minuutin välein GitHubin [`tuotanto.yml`](.github/workflows/tu
 tunnit, laskee niistä tunnisteen ja julkaisee vain, jos se poikkeaa julkaistusta (`/tunnit-tunniste.txt`).
 Amanda voi pyytää päivitystä heti salaisesta `/paivita`-osoitteesta.
 
-**Testiversio**: [`pages.yml`](.github/workflows/pages.yml) julkaisee GitHub Pagesiin kerran tunnissa (noindex).
+**Haarat:** `main` julkaistaan GitHub Pages -testiversioon ([`pages.yml`](.github/workflows/pages.yml), esimerkkitunnit, noindex),
+`tuotanto` osoitteeseen tahkonamanda.fi. Muutokset tarkistetaan testiversiosta ja viedään tuotantoon PR:llä `main → tuotanto`.
+Amandan tuntimuutokset tulevat tuotantoon ajastimella ilman PR:ää.
 
 ## Hakemistorakenne
 
