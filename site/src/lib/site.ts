@@ -78,13 +78,10 @@ export const site = {
     url: null as string | null, // esim. "https://www.instagram.com/tunnus/"
   },
 
-  // TODO(Amanda): kumppanien logot ja käyttölupa. logo: null = näytetään nimi tekstinä.
-  // Logotiedostot tulevat kansioon site/public/kumppanit/ (esim. "/kumppanit/epassi.svg").
-  partners: [
-    { name: "ePassi", logo: null as string | null },
-    { name: "Tahko", logo: null as string | null },
-    { name: "Nilsiän Yrittäjät", logo: null as string | null },
-  ],
+  // Kumppanit alatunnisteessa ("Yhteistyössä"). Tyhjä lista = osio ei näy (Amandan päätös 12/2026:
+  // lisätään myöhemmin halutessa). Lisää rivi muodossa { name: "ePassi", logo: null } ja hanki kumppanin lupa.
+  // logo: null = nimi tekstinä. Logotiedostot kansioon site/public/kumppanit/ (esim. "/kumppanit/epassi.svg").
+  partners: [] as { name: string; logo: string | null }[],
 
   // Tekijänoikeusvuosi kovakoodattuna: new Date() antaisi buildin vuoden, ja selain
   // voisi hydraatiossa laskea eri vuoden (vuodenvaihteessa), jolloin HTML ei täsmäisi.

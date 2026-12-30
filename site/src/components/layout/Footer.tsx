@@ -137,24 +137,26 @@ export default function Footer() {
           </nav>
         </div>
 
-        {/* Kumppanit. TODO(Amanda): logot ja käyttölupa. Ilman logoa näytetään nimi. */}
-        <div data-reveal="fade" className="mt-12 border-t border-white/20 pt-8">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-sky">Yhteistyössä</h2>
-          <ul className="flex flex-wrap gap-3">
-            {site.partners.map((p) => (
-              <li
-                key={p.name}
-                className="flex h-16 w-36 items-center justify-center rounded-lg bg-white px-4 text-center text-sm font-semibold text-ink sm:w-40"
-              >
-                {p.logo ? (
-                  <Image src={p.logo} alt={p.name} width={140} height={48} className="max-h-12 w-auto object-contain" />
-                ) : (
-                  p.name
+        {/* Kumppanit (lib/site.ts → partners). Osio näkyy vain, kun listassa on kumppaneita. Ilman logoa näytetään nimi. */}
+        {site.partners.length > 0 && (
+          <div data-reveal="fade" className="mt-12 border-t border-white/20 pt-8">
+            <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-sky">Yhteistyössä</h2>
+            <ul className="flex flex-wrap gap-3">
+              {site.partners.map((p) => (
+                <li
+                  key={p.name}
+                  className="flex h-16 w-36 items-center justify-center rounded-lg bg-white px-4 text-center text-sm font-semibold text-ink sm:w-40"
+                >
+                  {p.logo ? (
+                    <Image src={p.logo} alt={p.name} width={140} height={48} className="max-h-12 w-auto object-contain" />
+                  ) : (
+                    p.name
                 )}
               </li>
             ))}
           </ul>
         </div>
+        )}
 
         {/* Alarivi: tekijänoikeus, Y-tunnus, lyhyt tietosuojahuomautus ja takaisin ylös */}
         <div className="mt-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-white/20 pt-5 text-sm text-sky">

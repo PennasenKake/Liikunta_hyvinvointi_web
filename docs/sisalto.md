@@ -28,7 +28,7 @@ Tila 13.12.2026. ✅ = valmis, ⏳ = osittain, ⬜ = odottaa Amandaa.
 | 8 | Instagram-tunnus | Alatunniste, Instagram-osio | `lib/site.ts` → `instagram` | ⬜ |
 | 9 | Tuntilista Amandan Excelissä ja katselulinkki ([excel-ja-forms.md](excel-ja-forms.md)) | Tulevat tunnit | GitHub-salaisuus `SCHEDULE_EXCEL_URL` | ⬜ |
 | 10 | Amandan ilmoittautumislomake | Ilmoittaudu-painikkeet | `lib/site.ts` → `signupForm`, `signupFormPrefill` | ⬜ Nyt Eeron testilomake |
-| 11 | Kumppanit (ePassi, Tahko, Nilsiän Yrittäjät): voimassa ja käyttölupa | Alatunniste | `lib/site.ts` → `partners` | ⬜ |
+| 11 | Kumppanit: jätetty pois (12/2026), lisätään myöhemmin halutessa | Alatunniste | `lib/site.ts` → `partners` | ✅ |
 | 12 | Käyttöehdot: arvonlisävero, maksutavat, peruutusaika ja -maksu | Käyttöehdot | `pages/kayttoehdot.tsx` | ⬜ |
 | 13 | Säilytysajat: ilmoittautumiset, InBody-tulokset | Tietosuojaseloste | `pages/tietosuoja.tsx` | ⬜ |
 | 14 | Nimi: Laakkonen vai Taskinen, ja @tahkonamanda.fi-sähköposti | Kaikkialla | `lib/site.ts`, `lib/seo.ts` | ⬜ |

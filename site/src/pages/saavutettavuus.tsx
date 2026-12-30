@@ -26,7 +26,7 @@ export default function AccessibilityPage() {
       <h2>Tunnetut puutteet</h2>
       <p>
         {/* TODO: päivitä, kun paikkamerkit on korvattu oikealla sisällöllä */}
-        Osa sisällöstä on vielä paikkamerkkejä (esimerkiksi hinnat ja kumppanien logot), ja ne täydennetään ennen
+        Osa sisällöstä on vielä paikkamerkkejä (esimerkiksi osa hinnoista), ja ne täydennetään ennen
         julkaisua.
       </p>
       <p>
